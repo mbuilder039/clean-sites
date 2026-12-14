@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Онлайн-расчёт стоимости выездной химчистки мебели, матрасов и ковров. Заявка с фото за 1 минуту." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ВОРС — онлайн-расчёт химчистки мебели" />
+  <meta property="og:description" content="Онлайн-расчёт стоимости выездной химчистки мебели, матрасов и ковров. Заявка с фото за 1 минуту." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F7F8FA" />
+  <meta name="referrer" content="no-referrer" />
+  <title>ЧистоПро — химчистка мебели в г. Москва: онлайн-расчёт</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <!--CONFIG_START--><script id="app-config-data" type="application/json">
+{
+    "brand":  {
+                  "name":  "ЧистоПро",
+                  "logoDataUrl":  "",
+                  "city":  "Москва",
+                  "tripNote":  "Бесплатный выезд по городу",
+                  "accent":  "#0EA5E9",
+                  "phone":  "+7 (999) 123-45-67",
+                  "telegram":  "vors_clean",
+                  "whatsapp":  "79991234567"
+              },
+    "hero":  {
+                 "title":  "Любимая мебель.\nСнова как новая.",
+                 "subtitle":  "Выберите мебель, укажите материал и сразу узнайте ориентировочную стоимость чистки. Без звонков и долгой переписки."
+             },
+    "features":  {
+                     "showMaterials":  true,
+                     "showBeforeAfter":  true,
+                     "showHowItWorks":  true,
+                     "minOrder":  2000,
+                     "comboDiscountEnabled":  true,
+                     "comboMinItems":  3,
+                     "comboPercent":  10
+                 },
+    "howSteps":  [
+                     {
+                         "num":  "01",
+                         "title":  "Расчёт за 20 секунд",
+                         "desc":  "Выбираете мебель, размер и материал — сразу видите предварительную цену и длительность работы."
+                     },
+                     {
+                         "num":  "02",
+                         "title":  "Подтверждение в чате",
+                         "desc":  "Прикрепляете 1–2 фото для оценки сложных пятен. Мастер подтверждает цену и время выезда."
+                     },
+                     {
+                         "num":  "03",
+                         "title":  "Чистка и оплата по факту",
+                         "desc":  "Привозим профессиональное оборудование и гипоаллергенную химию. Оплата только после приёмки."
+                     }
+                 ],
+    "materials":  [
+                      {
+                          "id":  "fabric",
+                          "name":  "Ткань",
+                          "mult":  1.0,
+                          "roughness":  0.85,
+                          "metalness":  0.0,
+                          "sheen":  0.85,
+                          "clearcoat":  0.0,
+                          "bump":  0.018
+                      },
+                      {
+                          "id":  "velvet",
+                          "name":  "Велюр / Флок",
+                          "mult":  1.1,
+                          "roughness":  0.72,
+                          "metalness":  0.02,
+                          "sheen":  0.92,
+                          "clearcoat":  0.0,
+                          "bump":  0.010
+                      },
+                      {
+                          "id":  "leather",
+                          "name":  "Кожа",
+                          "mult":  1.25,
+                          "roughness":  0.36,
+                          "metalness":  0.04,
+                          "sheen":  0.0,
+                          "clearcoat":  0.34,
+                          "bump":  0.006
+                      }
+                  ],
+    "heavyDirtPercent":  25,
+    "mattressDoubleSideAdd":  900,
+    "mattressDoubleSideTime":  25,
+    "categories":  [
+                       {
+                           "id":  "sofa",
+                           "name":  "Диван",
+                           "mode":  "variants",
+                           "variants":  [
+                                            {
+                                                "id":  "sofa2",
+                                                "label":  "2 места",
+                                                "price":  2600,
+                                                "time":  45,
+                                                "shape":  "sofa2"
+                                            },
+                                            {
+                                                "id":  "sofa3",
+                                                "label":  "3 места",
+                                                "price":  3400,
+                                                "time":  60,
+                                                "shape":  "sofa3"
+                                            },
+                                            {
+                                                "id":  "corner",
+                                                "label":  "Угловой",
+                                                "price":  4600,
+                                                "time":  80,
+                                                "shape":  "corner"
+                                            },
+                                            {
+                                                "id":  "ushape",
+                                                "label":  "П-образный",
+                                                "price":  6200,
+                                                "time":  110,
+                                                "shape":  "ushape"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "armchair",
+                           "name":  "Кресло",
+                           "mode":  "variants",
+                           "variants":  [
+                                            {
+                                                "id":  "chair_std",
+                                                "label":  "Обычное",
+                                                "price":  1300,
+                                                "time":  30,
+                                                "shape":  "armchair"
+                                            },
+                                            {
+                                                "id":  "chair_bed",
+                                                "label":  "Кресло-кровать",
+                                                "price":  2100,
+                                                "time":  45,
+                                                "shape":  "armchair_wide"
+                                            },
+                                            {
+                                                "id":  "pouf",
+                                                "label":  "Пуф / Банкетка",
+                                                "price":  800,
+                                                "time":  20,
+                                                "shape":  "pouf"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "mattress",
+                           "name":  "Матрас",
+                           "mode":  "variants",
+                           "supportsDoubleSide":  true,
+                           "variants":  [
+                                            {
+                                                "id":  "m90",
+                                                "label":  "90×200",
+                                                "price":  1900,
+                                                "time":  35,
+                                                "shape":  "m1"
+                                            },
+                                            {
+                                                "id":  "m140",
+                                                "label":  "140×200",
+                                                "price":  2600,
+                                                "time":  45,
+                                                "shape":  "m2"
+                                            },
+                                            {
+                                                "id":  "m160",
+                                                "label":  "160×200",
+                                                "price":  3200,
+                                                "time":  55,
+                                                "shape":  "m3"
+                                            },
+                                            {
+                                                "id":  "m180",
+                                                "label":  "180×200",
+                                                "price":  3800,
+                                                "time":  65,
+                                                "shape":  "m4"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "chair",
+                           "name":  "Стул",
+                           "mode":  "variants",
+                           "variants":  [
+                                            {
+                                                "id":  "st_seat",
+                                                "label":  "Только сиденье",
+                                                "price":  400,
+                                                "time":  10,
+                                                "shape":  "stool"
+                                            },
+                                            {
+                                                "id":  "st_back",
+                                                "label":  "Со спинкой",
+                                                "price":  550,
+                                                "time":  15,
+                                                "shape":  "dining_chair"
+                                            },
+                                            {
+                                                "id":  "st_office",
+                                                "label":  "Офисный",
+                                                "price":  750,
+                                                "time":  20,
+                                                "shape":  "office_chair"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "carpet",
+                           "name":  "Ковёр",
+                           "mode":  "area",
+                           "minArea":  2,
+                           "maxArea":  20,
+                           "defaultArea":  6,
+                           "pricePerSqm":  420,
+                           "minCarpetPrice":  1500,
+                           "baseTime":  25,
+                           "timePerSqm":  4
+                       }
+                   ],
+    "addons":  [
+                   {
+                       "id":  "odor",
+                       "name":  "Удаление запахов (энзимы)",
+                       "price":  750,
+                       "time":  15,
+                       "enabled":  true
+                   },
+                   {
+                       "id":  "dry",
+                       "name":  "Принудительная сушка феном",
+                       "price":  800,
+                       "time":  20,
+                       "enabled":  true
+                   },
+                   {
+                       "id":  "sleep",
+                       "name":  "Выдвижное спальное место",
+                       "price":  700,
+                       "time":  15,
+                       "enabled":  true
+                   },
+                   {
+                       "id":  "pillows",
+                       "name":  "Чистка декоративных подушек (до 4 шт.)",
+                       "price":  600,
+                       "time":  15,
+                       "enabled":  true
+                   }
+               ],
+    "swatches":  [
+                     {
+                         "id":  "stone",
+                         "name":  "Серый камень",
+                         "hex":  "#8F99A6"
+                     },
+                     {
+                         "id":  "sand",
+                         "name":  "Тёплый песок",
+                         "hex":  "#CFC4B4"
+                     },
+                     {
+                         "id":  "charcoal",
+                         "name":  "Графит",
+                         "hex":  "#434B57"
+                     },
+                     {
+                         "id":  "sage",
+                         "name":  "Шалфей",
+                         "hex":  "#7D938B"
+                     }
+                 ],
+    "legal":  {
+                  "operator":  "",
+                  "inn":  "",
+                  "email":  ""
+              },
+    "integrations":  {
+                         "demoMode":  false,
+                         "cloudEndpoint":  "https://script.google.com/macros/s/AKfycbxz6X5IZN9KVQwJq-rhxpTmdLDQMLOuuFh5n6woU1x2kd5Xr0lGn8v8K2gBebKV9yKQtw/exec",
+                         "clientId":  "test_msk",
+                         "botUsername":  "",
+                         "telegramBotToken":  "",
+                         "telegramChatId":  ""
+                     },
+    "security":  {
+                     "pinHash":  "",
+                     "ownerDisabled":  true
+                 }
+}
+</script><!--CONFIG_END-->
+  <style>
+    :root{--bg:#F7F8FA;--surface:#FFFFFF;--surface-soft:#F3F5F8;--stage-top:#F2F5FA;--stage-bottom:#E4ECF7;--ink:#111318;--ink-secondary:#5A6475;--ink-muted:#8E98A8;--border:#E5E9F0;--border-strong:#CDD5E0;--accent:#2F6BFF;--accent-soft:rgba(47,107,255,.10);--btn-dark:#141820;--btn-dark-hover:#232A38;--success:#16A34A;--danger:#DC2626;--r-2xl:28px;--r-xl:22px;--r-md:13px;--shadow-card:0 1px 2px rgba(17,19,24,.03),0 12px 34px rgba(17,19,24,.045);--shadow-float:0 8px 24px rgba(17,19,24,.08);--ease:cubic-bezier(.22,1,.36,1);--adm-bg:#0B0E14;--adm-surface:#131822;--adm-soft:#1B2230;--adm-border:#252E3F;--adm-ink:#F1F5F9;--adm-muted:#8B96A9}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;overflow-x:clip}
+    body{margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45;min-height:100vh;overflow-x:clip}
+    body.owner-mode{background:var(--adm-bg);color:var(--adm-ink)}.hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+    .header-wrap{position:sticky;top:0;z-index:60;background:rgba(247,248,250,.84);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(229,233,240,.75)}
+    .header{max-width:1180px;margin:0 auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;color:var(--ink)}.brand-logo-img{height:30px;max-width:140px;object-fit:contain;display:none}.brand-wordmark{font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1}
+    .brand-city-pill{display:none;font-size:12px;font-weight:500;color:var(--ink-secondary);padding-left:10px;border-left:1px solid var(--border-strong)}@media(min-width:680px){.brand-city-pill{display:inline-block}}
+    .nav-links{display:none;align-items:center;gap:24px}@media(min-width:960px){.nav-links{display:flex}}.nav-link{font-size:13.5px;font-weight:500;color:var(--ink-secondary);text-decoration:none;cursor:pointer}.nav-link:hover{color:var(--ink)}
+    .header-actions{display:flex;align-items:center;gap:8px}
+    .pill-btn{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 2px 8px rgba(17,19,24,.04);transition:transform .16s var(--ease),border-color .16s ease,box-shadow .16s ease}
+    .pill-btn:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow-float)}.pill-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .contact-label{display:none}@media(min-width:560px){.contact-label{display:inline}}
+    .cart-count{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;transition:transform .24s var(--ease),background .2s ease}
+    .cart-count.empty{background:#E2E8F0;color:var(--ink-secondary)}.cart-count.bump{transform:scale(1.28)}
+    .shell{max-width:1180px;margin:0 auto;padding:20px 16px 124px}@media(min-width:960px){.shell{padding:34px 24px 96px}}
+    .view{display:none;animation:fadeSlide .26s var(--ease)}.view.active{display:block}@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .hero-head{max-width:680px;margin-bottom:24px}@media(min-width:960px){.hero-head{margin-bottom:30px}}.hero-title{font-size:clamp(28px,4.6vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.07;margin:0 0 10px;color:var(--ink);white-space:pre-line}.hero-sub{font-size:clamp(14px,1.8vw,16px);color:var(--ink-secondary);margin:0}
+    .config-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}@media(min-width:960px){.config-grid{grid-template-columns:minmax(0,1.24fr) minmax(370px,.76fr);gap:26px}.stage-col{position:sticky;top:84px}}.stage-col,.panel-card,.form-card{min-width:0}
+    .stage-card{position:relative;border-radius:var(--r-2xl);background:linear-gradient(180deg,var(--stage-top) 0%,var(--stage-bottom) 100%);border:1px solid var(--border);overflow:hidden;height:330px;box-shadow:var(--shadow-card);cursor:grab;touch-action:pan-y;user-select:none}.stage-card:active{cursor:grabbing}@media(min-width:960px){.stage-card{height:520px}}
+    #threeCanvas{width:100%;height:100%;display:block}.stage-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:40px}
+    .stage-top-hud{position:absolute;top:14px;left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}.hud-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .hud-badge{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 2px 10px rgba(17,19,24,.05)}.hud-badge.muted{color:var(--ink-secondary)}
+    .icon-circle-btn{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.88);backdrop-filter:blur(12px);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(17,19,24,.07);transition:transform .2s var(--ease)}.icon-circle-btn:hover{background:#fff;transform:rotate(-35deg)}
+    .stage-bottom-hud{position:absolute;bottom:14px;left:14px;right:14px;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}.stage-subbar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .swatch-strip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(17,19,24,.06)}
+    .swatch-btn{width:18px;height:18px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(17,19,24,.15);transition:transform .16s var(--ease),border-color .16s ease}.swatch-btn.active{border-color:var(--accent);transform:scale(1.16)}
+    .drag-hint{font-size:11.5px;font-weight:500;color:var(--ink-secondary);background:rgba(255,255,255,.72);backdrop-filter:blur(8px);padding:5px 11px;border-radius:999px;transition:opacity .35s ease}.drag-hint.hidden{opacity:0}
+    .cat-dock{pointer-events:auto;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.95);padding:5px;border-radius:999px;box-shadow:0 6px 22px rgba(17,19,24,.08);max-width:100%;overflow-x:auto;scrollbar-width:none}.cat-dock::-webkit-scrollbar{display:none}
+    .cat-pill{border:none;background:transparent;border-radius:999px;padding:8px 16px;font-family:inherit;font-size:13px;font-weight:600;color:var(--ink-secondary);cursor:pointer;white-space:nowrap;transition:all .2s var(--ease)}.cat-pill:hover{color:var(--ink)}.cat-pill.active{background:var(--accent);color:#fff;box-shadow:0 3px 10px rgba(47,107,255,.28)}
+    .panel-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:24px;box-shadow:var(--shadow-card)}.panel-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}.panel-title{font-size:23px;font-weight:800;letter-spacing:-.03em;margin:0}.panel-sub{font-size:13px;color:var(--ink-secondary);font-weight:500;margin:4px 0 0}
+    .block-label{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--ink-secondary);margin:18px 0 8px}.block-label:first-of-type{margin-top:4px}
+    .seg-control{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--surface-soft);padding:4px;border-radius:14px}.seg-control.wrap-2{grid-auto-flow:row;grid-template-columns:repeat(2,1fr)}@media(min-width:500px){.seg-control.wrap-2{grid-template-columns:repeat(4,1fr)}}
+    .seg-btn{border:none;background:transparent;border-radius:10px;padding:9px 6px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-secondary);cursor:pointer;transition:all .18s var(--ease);text-align:center}.seg-btn:hover{color:var(--ink)}.seg-btn.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(17,19,24,.08)}.seg-sub{display:block;font-size:10.5px;font-weight:500;color:var(--ink-muted);margin-top:1px}.seg-btn.active .seg-sub{color:var(--accent);font-weight:600}
+    .area-box{background:var(--surface-soft);border-radius:14px;padding:14px}input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:#DCE2EC;outline:none;cursor:pointer}input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2.5px solid var(--accent);box-shadow:0 2px 8px rgba(47,107,255,.25)}
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}.toggle-row-title{font-size:14px;font-weight:500;color:var(--ink)}.toggle-row-hint{display:block;font-size:12px;color:var(--ink-muted);margin-top:1px}
+    .switch{position:relative;width:44px;height:26px;border-radius:999px;background:#DCE2EC;flex-shrink:0;transition:background .2s var(--ease)}.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(17,19,24,.18);transition:transform .2s var(--ease)}.switch.on{background:var(--accent)}.switch.on::after{transform:translateX(18px)}
+    .addons-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;background:none;border:none;border-bottom:1px solid var(--border);padding:13px 0;font-family:inherit;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}.addons-drawer{display:none;flex-direction:column;gap:7px;padding:10px 0 4px}.addons-drawer.open{display:flex}.addon-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-soft);cursor:pointer;font-size:13px}.addon-chip.active{border-color:var(--accent);background:var(--accent-soft)}
+    .qty-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}.stepper{display:inline-flex;align-items:center;gap:10px;background:var(--surface-soft);border-radius:999px;padding:4px}.step-btn{width:28px;height:28px;border-radius:50%;border:none;background:var(--btn-dark);color:#fff;font-size:16px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.step-btn:disabled{opacity:.28;cursor:not-allowed}.step-num{min-width:22px;text-align:center;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+    .price-summary-row{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 16px}.price-big{font-size:30px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:15px;padding:15px 20px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .14s var(--ease),background .18s ease}.btn:active{transform:scale(.985)}.btn:disabled{opacity:.55;cursor:not-allowed}.btn-full{width:100%}.btn-dark{background:var(--btn-dark);color:#fff;box-shadow:0 8px 22px rgba(20,24,32,.16)}.btn-dark:hover{background:var(--btn-dark-hover)}.btn-outline{background:var(--surface);color:var(--ink);border:1.5px solid var(--border)}.btn-outline:hover{border-color:var(--border-strong);background:var(--surface-soft)}
+    .trust-section{margin-top:56px}.section-eyebrow{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin:0 0 8px}.section-h2{font-size:clamp(22px,3.2vw,30px);font-weight:800;letter-spacing:-.03em;margin:0 0 22px}
+    .steps-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}@media(min-width:760px){.steps-grid{grid-template-columns:repeat(3,1fr);gap:18px}}.step-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;box-shadow:var(--shadow-card)}.step-idx{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:4px 9px;border-radius:8px;margin-bottom:14px}.step-card h3{font-size:16.5px;font-weight:700;margin:0 0 6px}.step-card p{font-size:13.5px;color:var(--ink-secondary);margin:0}
+    .ba-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:18px;box-shadow:var(--shadow-card);display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}@media(min-width:820px){.ba-card{grid-template-columns:1.15fr .85fr;padding:24px;gap:30px}}.ba-viewport{position:relative;height:230px;border-radius:18px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;border:1px solid var(--border)}#baCanvas{width:100%;height:100%;display:block}.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.35);pointer-events:none}.ba-knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(17,19,24,.25);font-weight:800;font-size:13px}.ba-tag{position:absolute;top:12px;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(17,19,24,.65);color:#fff;backdrop-filter:blur(8px);pointer-events:none}
+    .mobile-dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:11px 16px calc(11px + env(safe-area-inset-bottom));z-index:50}@media(min-width:960px){.mobile-dock{display:none}}.mobile-dock-inner{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .narrow{max-width:680px;margin:0 auto}.back-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:none;padding:0;margin-bottom:18px;font-family:inherit;font-size:14px;font-weight:500;color:var(--ink-secondary);cursor:pointer}.back-btn:hover{color:var(--ink)}
+    .checkout-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}@media(min-width:900px){.checkout-layout{grid-template-columns:1.25fr .75fr;gap:24px}.checkout-side{position:sticky;top:86px}}
+    .form-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:22px;box-shadow:var(--shadow-card);margin-bottom:14px}.form-card h3{font-size:16.5px;font-weight:700;margin:0 0 16px}
+    .f-group{margin-bottom:14px}.f-group:last-child{margin-bottom:0}.f-label{display:block;font-size:12.5px;font-weight:500;color:var(--ink-secondary);margin:0 0 6px 2px}.f-input{width:100%;padding:14px 15px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-soft);color:var(--ink);font-family:inherit;font-size:16px;font-weight:500;outline:none}.f-input:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}.f-input.error{border-color:var(--danger);background:#FEF2F2}
+    .cart-row{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--border)}.cart-row:first-child{padding-top:0}.cart-row:last-child{border-bottom:none;padding-bottom:0}
+    .sum-line{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink-secondary);padding:5px 0}.sum-line strong{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}.sum-line.total{border-top:1px solid var(--border);margin-top:10px;padding-top:12px;font-size:18px;font-weight:800;color:var(--ink)}
+    .photo-drop{display:block;border:1.5px dashed var(--border-strong);border-radius:15px;padding:18px;text-align:center;background:var(--surface-soft);cursor:pointer}.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.photo-thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden}.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block}.photo-del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(17,19,24,.72);color:#fff;cursor:pointer}
+    .quick-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.q-pill{border:1px solid var(--border);background:var(--surface-soft);border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-secondary);cursor:pointer}.q-pill.active,.q-pill:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+    .modal-bg{position:fixed;inset:0;background:rgba(17,19,24,.5);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:120}.modal-bg.open{display:flex}.modal-card{background:var(--surface);border-radius:24px;padding:24px;width:100%;max-width:390px;box-shadow:0 24px 60px rgba(0,0,0,.22)}.contact-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface-soft);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;margin-bottom:9px}.contact-item:hover{border-color:var(--accent);background:var(--accent-soft)}
+    #ownerApp{display:none;min-height:100vh;background:var(--adm-bg);color:var(--adm-ink)}body.owner-mode #clientApp{display:none!important}body.owner-mode #ownerApp{display:block}.owner-lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}.lock-card{width:100%;max-width:380px;background:var(--adm-surface);border:1px solid var(--adm-border);border-radius:26px;padding:28px 24px;text-align:center}
+    .adm-header{position:sticky;top:0;z-index:40;background:rgba(11,14,20,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--adm-border)}.adm-header-inner{max-width:980px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adm-shell{max-width:980px;margin:0 auto;padding:20px 16px 90px}
+    .adm-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;scrollbar-width:none}.adm-tab{border:1px solid transparent;background:transparent;color:var(--adm-muted);padding:9px 16px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}.adm-tab.active{background:var(--adm-soft);border-color:var(--adm-border);color:#fff}
+    .adm-panel{display:none}.adm-panel.active{display:block;animation:fadeSlide .22s var(--ease)}.adm-card{background:var(--adm-surface);border:1px solid var(--adm-border);border-radius:22px;padding:20px;margin-bottom:14px}.adm-card h3{margin:0 0 14px;font-size:16px;font-weight:700;color:#fff}
+    .adm-grid-2{display:grid;grid-template-columns:1fr;gap:12px}@media(min-width:640px){.adm-grid-2{grid-template-columns:1fr 1fr}}.adm-label{display:block;font-size:12px;font-weight:600;color:var(--adm-muted);margin:0 0 6px}
+    .adm-input,.adm-select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--adm-border);background:var(--adm-soft);color:#fff;font-family:inherit;font-size:14px;outline:none}.adm-input:focus,.adm-select:focus{border-color:var(--accent)}
+    .adm-btn{border:none;border-radius:13px;padding:12px 18px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.adm-btn-white{background:#fff;color:#0B0E14}.adm-btn-blue{background:var(--accent);color:#fff}.adm-btn-ghost{background:var(--adm-soft);color:var(--adm-ink);border:1px solid var(--adm-border)}.adm-btn-danger{background:rgba(220,38,38,.16);color:#FCA5A5;border:1px solid rgba(220,38,38,.3)}
+    .variant-edit-row{display:grid;grid-template-columns:1.4fr .9fr .9fr;gap:8px;margin-bottom:8px;align-items:center}.order-item-card{background:var(--adm-soft);border:1px solid var(--adm-border);border-radius:16px;padding:16px;margin-bottom:10px}
+    .status-pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;border:none}.st-new{background:rgba(47,107,255,.2);color:#93C5FD}.st-work{background:rgba(245,158,11,.2);color:#FCD34D}.st-done{background:rgba(22,163,74,.2);color:#86EFAC}
+    .toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(18px);opacity:0;pointer-events:none;background:#111318;color:#fff;padding:12px 18px;border-radius:14px;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:200;transition:all .24s var(--ease);display:flex;align-items:center;gap:12px;max-width:92vw}@media(min-width:960px){.toast{bottom:26px}}.toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}.toast-btn{background:rgba(255,255,255,.16);border:none;color:#fff;padding:5px 10px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  </style>
+  <style>
+    .consent-row{display:flex;align-items:flex-start;gap:10px;margin:14px 0 14px;font-size:12.5px;line-height:1.45;color:var(--ink-secondary);cursor:pointer;user-select:none}.consent-row input{width:18px;height:18px;margin:1px 0 0;flex-shrink:0;accent-color:var(--accent);cursor:pointer}.consent-row.error{color:var(--danger)}.link-btn{background:none;border:none;padding:0;font:inherit;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+    .modal-card.wide{max-width:640px;max-height:86vh;overflow:auto}.policy-text{font-size:13px;line-height:1.55;color:var(--ink-secondary)}.policy-text h4{font-size:14px;color:var(--ink);margin:16px 0 6px}.policy-text p{margin:0 0 8px}
+    .site-footer{max-width:1180px;margin:0 auto;padding:28px 16px 140px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:12.5px;color:var(--ink-muted)}@media(min-width:960px){.site-footer{padding:28px 24px 40px}}
+    .stage-loader{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink-secondary);font-size:13px;font-weight:500}.spinner{width:28px;height:28px;border-radius:50%;border:3px solid rgba(47,107,255,.15);border-top-color:var(--accent);animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .demo-note{background:var(--accent-soft);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:16px;text-align:left}
+    .fail-actions{display:flex;flex-direction:column;gap:9px}
+    .addon-edit-row{display:grid;grid-template-columns:24px 1.4fr .8fr .8fr;gap:8px;margin-bottom:8px;align-items:center}
+    @media(max-width:480px){.cat-dock{gap:2px;padding:4px}.cat-pill{padding:7px 9px;font-size:11.5px}.seg-btn{padding:8px 4px;font-size:12px;line-height:1.2}.panel-card{padding:18px 16px}.stage-card{height:310px}.mobile-dock{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}#mobAddBtn{font-size:14px;padding:12px 14px}}
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button type="button" class="toast-btn" id="toastBtn" style="display:none;"></button></div>
+
+<div id="clientApp">
+  <div class="header-wrap">
+    <header class="header">
+      <div class="brand" id="brandHomeBtn"><img id="brandLogoImg" class="brand-logo-img" alt="Логотип" /><span class="brand-wordmark" id="brandWordmark">ВОРС</span><span class="brand-city-pill" id="brandCityPill">Москва</span></div>
+      <nav class="nav-links" id="desktopNav"><a class="nav-link" data-scroll="top">Калькулятор</a><a class="nav-link" data-scroll="beforeAfterSec" id="navLinkBA">До и после</a><a class="nav-link" data-scroll="howSec" id="navLinkHow">Как работаем</a></nav>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="openContactBtn"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="contact-label">Связаться</span></button>
+        <button type="button" class="pill-btn" id="headerCartBtn"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 4h2.5l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h9.3a1.5 1.5 0 0 0 1.4-1.1L21 7.5H6.2"/></svg><span>Заказ</span><span class="cart-count empty" id="cartCount">0</span></button>
+      </div>
+    </header>
+  </div>
+
+  <main class="shell">
+    <section class="view active" id="viewCatalog">
+      <div class="hero-head"><h1 class="hero-title" id="heroTitle"></h1><p class="hero-sub" id="heroSub"></p></div>
+      <div class="config-grid">
+        <div class="stage-col">
+          <div class="stage-card" id="stageCard">
+            <canvas id="threeCanvas"></canvas><div class="stage-fallback" id="stageFallback" style="display:flex;"><div class="stage-loader"><div class="spinner"></div><span>Загружаем 3D-модель…</span></div></div>
+            <div class="stage-top-hud">
+              <div class="hud-group"><span class="hud-badge" id="hudSpec">Диван • 3 места</span><span class="hud-badge muted" id="hudTime">~60 мин</span></div>
+              <button type="button" class="icon-circle-btn" id="resetCamBtn" title="Сбросить ракурс"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+            </div>
+            <div class="stage-bottom-hud">
+              <div class="stage-subbar"><div class="swatch-strip" id="swatchStrip" title="Оттенок для превью"></div><span class="drag-hint" id="dragHint">Вращайте мебель</span></div>
+              <div class="cat-dock" id="catDock"></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-header"><div><h2 class="panel-title" id="panelTitle">Диван</h2><p class="panel-sub" id="panelSub">Диван • 3 места</p></div><span style="font-size:12px; font-weight:600; color:var(--ink-muted);" id="panelTimeRight">~60 мин</span></div>
+          <div id="variantsBlock"><div class="block-label"><span>Размер и тип</span></div><div class="seg-control" id="variantsControl"></div></div>
+          <div id="areaBlock" style="display:none;"><div class="block-label"><span>Площадь ковра</span><strong id="areaVal" style="color:var(--accent);">6 м²</strong></div><div class="area-box"><input type="range" id="areaSlider" min="2" max="20" value="6" /><div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-muted); margin-top:6px;"><span id="areaMinLabel">2 м²</span><span id="areaMaxLabel">20 м²</span></div></div></div>
+          <div id="materialBlock"><div class="block-label"><span>Материал обивки</span><span id="matHint" style="font-weight:500; color:var(--ink-muted);">Базовая цена</span></div><div class="seg-control" id="materialControl"></div></div>
+          <div class="toggle-row" id="doubleSideRow" style="display:none;"><div><span class="toggle-row-title">Чистка с двух сторон</span><span class="toggle-row-hint" id="doubleSideHint">+900 ₽ • +25 мин</span></div><div class="switch" id="doubleSideSwitch"></div></div>
+          <div class="toggle-row" id="heavyDirtRow"><div><span class="toggle-row-title">Сильные загрязнения / запах</span><span class="toggle-row-hint" id="heavyDirtHint">Сложные пятна (+25%)</span></div><div class="switch" id="heavyDirtSwitch"></div></div>
+          <div id="addonsSection"><button type="button" class="addons-trigger" id="addonsToggleBtn"><span>Дополнительные работы <span id="addonsCountTag" style="color:var(--accent); font-weight:700;"></span></span><svg id="addonsChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition:transform .2s"><polyline points="6 9 12 15 18 9"/></svg></button><div class="addons-drawer" id="addonsDrawer"></div></div>
+          <div class="qty-row"><span style="font-size:14px; font-weight:500;">Количество</span><div class="stepper"><button type="button" class="step-btn" id="qtyMinus">−</button><span class="step-num" id="qtyValue">1</span><button type="button" class="step-btn" id="qtyPlus">+</button></div></div>
+          <div class="price-summary-row"><div><div style="font-size:13px; color:var(--ink-secondary); font-weight:500;">Предварительно</div><div style="font-size:11.5px; color:var(--ink-muted);" id="comboPromoHint"></div></div><div class="price-big" id="panelPrice">3 400 ₽</div></div>
+          <button type="button" class="btn btn-dark btn-full" id="addToCartBtn"><span>Добавить в заказ</span><span aria-hidden="true">→</span></button>
+          <button type="button" class="btn btn-outline btn-full" id="quickGoCartBtn" style="margin-top:10px; display:none;">Перейти к заказу</button>
+        </div>
+      </div>
+
+      <section class="trust-section" id="beforeAfterSec">
+        <p class="section-eyebrow">Результат на ткани</p><h2 class="section-h2">Глубокая экстракция без разводов и запаха</h2>
+        <div class="ba-card">
+          <div class="ba-viewport" id="baViewport"><canvas id="baCanvas"></canvas><div class="ba-handle" id="baHandle"><div class="ba-knob">↔</div></div><span class="ba-tag" style="left:12px;">До чистки</span><span class="ba-tag" style="right:12px; background:rgba(47,107,255,0.86);">После</span></div>
+          <div><h3 style="font-size:20px; font-weight:800; letter-spacing:-0.025em; margin:0 0 10px;">Безопасно для детей и животных</h3><p style="font-size:14.5px; color:var(--ink-secondary); margin:0 0 16px;">Сначала наносим энзимный состав, который расщепляет органику и жир внутри волокон, затем полностью вымываем грязь и химию профессиональным экстрактором.</p><div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;"><div style="background:var(--surface-soft); padding:12px 14px; border-radius:14px;"><div style="font-size:18px; font-weight:800;">4–6 ч</div><div style="font-size:12px; color:var(--ink-secondary);">Естественное высыхание</div></div><div style="background:var(--surface-soft); padding:12px 14px; border-radius:14px;"><div style="font-size:18px; font-weight:800;" id="baTripBig">0 ₽</div><div style="font-size:12px; color:var(--ink-secondary);" id="baTripLabel">Выезд по городу</div></div></div></div>
+        </div>
+      </section>
+
+      <section class="trust-section" id="howSec"><p class="section-eyebrow">Процесс</p><h2 class="section-h2">Как проходит выездная чистка</h2><div class="steps-grid" id="howStepsGrid"></div></section>
+    </section>
+
+    <section class="view" id="viewCart">
+      <div class="narrow">
+        <button type="button" class="back-btn" data-nav="catalog">← К выбору мебели</button><p style="font-size:13px; color:var(--ink-secondary); margin:0 0 4px;">Корзина</p><h1 class="hero-title" style="font-size:32px; margin-bottom:20px;">Ваш заказ</h1>
+        <div class="form-card" id="cartItemsContainer"></div>
+        <div class="form-card" id="cartSummaryBox" style="display:none;">
+          <div class="sum-line"><span>Ориентировочное время работы</span><strong id="cartTotalTime">~60 мин</strong></div>
+          <div class="sum-line"><span>Выезд мастера</span><strong style="color:var(--success);" id="cartTripText">Бесплатно</strong></div>
+          <div class="sum-line" id="cartDiscountRow" style="display:none;"><span id="cartDiscountLabel">Комплексная скидка</span><strong style="color:var(--success);" id="cartDiscountVal">−0 ₽</strong></div>
+          <div class="sum-line total"><span>Предварительно</span><strong id="cartTotalPrice">0 ₽</strong></div>
+          <p id="minOrderWarning" style="display:none; font-size:12.5px; color:#B45309; background:#FEF3C7; padding:10px 12px; border-radius:10px; margin:12px 0 0;"></p>
+          <div style="display:flex; flex-direction:column; gap:10px; margin-top:18px;"><button type="button" class="btn btn-dark btn-full" id="goCheckoutBtn">Перейти к оформлению →</button><button type="button" class="btn btn-outline btn-full" data-nav="catalog">Добавить ещё мебель</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="viewCheckout">
+      <button type="button" class="back-btn" data-nav="cart">← Ваш заказ</button><p style="font-size:13px; color:var(--ink-secondary); margin:0 0 4px;">Оформление</p><h1 class="hero-title" style="font-size:32px; margin-bottom:22px;">Куда и когда приехать?</h1>
+      <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="checkout-layout">
+        <div>
+          <div class="form-card"><h3>Как с вами связаться</h3><div class="f-group"><label class="f-label" for="fName">Ваше имя</label><input class="f-input" id="fName" type="text" maxlength="60" placeholder="Как к вам обращаться" autocomplete="name" /></div><div class="f-group"><label class="f-label" for="fPhone">Телефон</label><input class="f-input" id="fPhone" type="tel" maxlength="22" placeholder="+7 (___) ___-__-__" autocomplete="tel" /></div><div class="f-group"><label class="f-label">Где удобнее получить подтверждение</label><div class="seg-control" id="waySeg"><button type="button" class="seg-btn active" data-way="Telegram">Telegram</button><button type="button" class="seg-btn" data-way="WhatsApp">WhatsApp</button><button type="button" class="seg-btn" data-way="Звонок">Звонок</button></div></div></div>
+          <div class="form-card"><h3>Адрес и время выезда</h3><div class="f-group"><label class="f-label" for="fAddress">Улица, дом и квартира</label><input class="f-input" id="fAddress" type="text" maxlength="160" placeholder="Москва, улица, дом, квартира" /></div><div class="f-group"><label class="f-label" for="fDate">Желаемый день и время</label><input class="f-input" id="fDate" type="text" maxlength="80" placeholder="Например: завтра с 14:00 до 18:00" /><div class="quick-pills" id="timeChips"><button type="button" class="q-pill" data-v="Сегодня вечером">Сегодня вечером</button><button type="button" class="q-pill" data-v="Завтра 10:00–14:00">Завтра 10:00–14:00</button><button type="button" class="q-pill" data-v="Завтра 14:00–18:00">Завтра 14:00–18:00</button><button type="button" class="q-pill" data-v="В выходные">В выходные</button></div></div></div>
+          <div class="form-card"><h3>Фотографии мебели <span style="font-size:12.5px; font-weight:500; color:var(--ink-muted);">(до 3 фото)</span></h3><label class="photo-drop" for="fPhoto"><div style="font-size:14px; font-weight:600;">Прикрепить фото общего вида или пятен</div><div style="font-size:12.5px; color:var(--ink-secondary); margin-top:3px;">Поможет мастеру заранее подтвердить итоговую цену</div><input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp" multiple hidden /></label><div class="photo-grid" id="photoGrid" style="display:none;"></div></div>
+        </div>
+        <div class="checkout-side"><div class="form-card"><h3>Ваш заказ</h3><div id="checkoutItems"></div><div class="sum-line" id="chkDiscRow" style="display:none;"><span>Скидка за комплекс</span><strong style="color:var(--success);" id="chkDiscVal"></strong></div><div class="sum-line"><span>Время работы</span><strong id="chkTimeVal"></strong></div><div class="sum-line total"><span>Итого</span><strong id="chkTotalVal">0 ₽</strong></div><p style="font-size:12px; color:var(--ink-muted); margin:12px 0 0;">Оплата на месте после приёмки. Итоговую цену мастер подтвердит по фото до выезда.</p><label class="consent-row" id="consentRow"><input type="checkbox" id="fConsent" /><span>Даю <button type="button" class="link-btn" data-open-policy="consent">согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" class="link-btn" data-open-policy="policy">политикой</button></span></label><button type="button" class="btn btn-dark btn-full" id="submitOrderBtn">Отправить заявку</button></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="viewSuccess">
+      <div class="narrow"><div class="form-card" style="text-align:center; padding:32px 24px;"><div style="width:54px; height:54px; border-radius:50%; background:rgba(22,163,74,0.12); color:var(--success); display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h1 class="hero-title" style="font-size:28px; margin-bottom:8px;">Заявка отправлена</h1><p style="font-size:14.5px; color:var(--ink-secondary); margin:0 auto 16px; max-width:420px;" id="sucText">Мастер уже получил заявку. Скоро свяжемся, подтвердим цену и день выезда.</p><div style="display:inline-block; background:var(--surface-soft); border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700; letter-spacing:0.03em;" id="sucOrderId">В-000000</div><div id="sucSummaryCard" style="text-align:left; background:var(--surface-soft); border-radius:16px; padding:16px; margin-top:20px;"></div><div id="demoTgBox" style="display:none;"><div class="demo-note"><strong>Демо-режим.</strong> Заявка никуда не отправлена. Ниже — точно такое сообщение мастер получит в Telegram через секунду после оформления (вместе с фото клиента).</div><div style="text-align:left; background:#141C27; color:#E2E8F0; border-radius:16px; padding:16px; margin-top:12px; font-size:12.5px;"><div style="display:flex; justify-content:space-between; color:#60A5FA; font-weight:700; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);"><span>Telegram • Демо-просмотр для мастера</span><span id="demoTgTime" style="color:#94A3B8; font-weight:500;"></span></div><pre id="demoTgBody" style="margin:0; white-space:pre-wrap; font-family:inherit; line-height:1.5;"></pre></div></div><div style="margin-top:22px;"><button type="button" class="btn btn-outline" id="backHomeAfterOrder">К выбору мебели</button></div></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span id="footerCopy">© ВОРС</span><button type="button" class="link-btn" style="color:var(--ink-muted);" data-open-policy="policy">Политика обработки персональных данных</button></footer>
+
+  <div class="mobile-dock" id="mobileDock"><div class="mobile-dock-inner"><div><div style="font-size:11.5px; color:var(--ink-secondary);" id="mobDockTime">~60 мин</div><div style="font-size:22px; font-weight:800; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;" id="mobDockPrice">3 400 ₽</div></div><button type="button" class="btn btn-dark" id="mobAddBtn" style="flex:1; max-width:225px; padding:13px 16px;">Добавить в заказ →</button></div></div>
+  <div class="modal-bg" id="contactModal"><div class="modal-card"><h3 style="margin:0 0 6px; font-size:20px; font-weight:800;" id="cmTitle">Связаться с нами</h3><p style="margin:0 0 18px; font-size:13.5px; color:var(--ink-secondary);">Ответим на вопросы по тканям и сложным пятнам.</p><div id="cmLinks"></div><button type="button" class="btn btn-outline btn-full" id="closeContactBtn" style="margin-top:6px;">Закрыть</button></div></div>
+<div class="modal-bg" id="policyModal"><div class="modal-card wide"><h3 style="margin:0 0 12px; font-size:19px; font-weight:800;" id="policyTitle">Политика</h3><div class="policy-text" id="policyBody"></div><button type="button" class="btn btn-outline btn-full" id="closePolicyBtn" style="margin-top:14px;">Закрыть</button></div></div>
+  <div class="modal-bg" id="failModal"><div class="modal-card"><h3 style="margin:0 0 6px; font-size:20px; font-weight:800;">Не удалось отправить автоматически</h3><p style="margin:0 0 16px; font-size:13.5px; color:var(--ink-secondary);">Заявка сохранена. Отправьте её мастеру в мессенджер одним нажатием — текст уже собран. Фото можно прикрепить в чате.</p><div class="fail-actions" id="failActions"></div><button type="button" class="btn btn-outline btn-full" id="failRetryBtn" style="margin-top:9px;">Попробовать ещё раз</button><button type="button" class="link-btn" id="failCloseBtn" style="display:block; margin:14px auto 0; color:var(--ink-muted);">Закрыть</button></div></div>
+</div>
+
+<!-- owner stripped -->
+
+<script type="module">
+  const CLEAN_HTML_TEMPLATE = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  (() => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"; document.head.appendChild(l); })();
+  let THREE = null, RoomEnvironment = null, RoundedBoxGeometry = null;
+
+  function sha256(str) {
+    const bytes = typeof TextEncoder !== "undefined" ? Array.from(new TextEncoder().encode(str)) : (() => { const u = unescape(encodeURIComponent(str)), a = []; for (let i = 0; i < u.length; i++) a.push(u.charCodeAt(i)); return a; })();
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const bitLen = bytes.length * 8; bytes.push(0x80);
+    while ((bytes.length % 64) !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push((bitLen / Math.pow(2, i * 8)) & 255);
+    const rr = (n, x) => (x >>> n) | (x << (32 - n));
+    for (let i = 0; i < bytes.length; i += 64) {
+      const w = new Array(64);
+      for (let j = 0; j < 16; j++) w[j] = (bytes[i+j*4]<<24)|(bytes[i+j*4+1]<<16)|(bytes[i+j*4+2]<<8)|bytes[i+j*4+3];
+      for (let j = 16; j < 64; j++) w[j] = (w[j-16] + (rr(7,w[j-15])^rr(18,w[j-15])^(w[j-15]>>>3)) + w[j-7] + (rr(17,w[j-2])^rr(19,w[j-2])^(w[j-2]>>>10))) | 0;
+      let [a,b,c,d,e,f,g,h] = H;
+      for (let j = 0; j < 64; j++) {
+        const t1 = (h+(rr(6,e)^rr(11,e)^rr(25,e))+((e&f)^((~e)&g))+K[j]+w[j])|0, t2 = ((rr(2,a)^rr(13,a)^rr(22,a))+((a&b)^(a&c)^(b&c)))|0;
+        h=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0;
+      }
+      H = [H[0]+a,H[1]+b,H[2]+c,H[3]+d,H[4]+e,H[5]+f,H[6]+g,H[7]+h].map(x => x|0);
+    }
+    return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+  }
+
+  const BASE_CONFIG = JSON.parse(document.getElementById("app-config-data").textContent);
+  const STORAGE_CFG_KEY = "vors_owner_draft_cfg_v6", STORAGE_ORD_KEY = "vors_owner_orders_v6";
+  const STORAGE_LAST_ORDER_KEY = "vors_last_order_ts", STORAGE_PIN_LOCK_KEY = "vors_pin_lock_state";
+
+  function loadConfig() {
+    const def = JSON.parse(JSON.stringify(BASE_CONFIG));
+    if (def.security && def.security.ownerDisabled) return def;
+    try {
+      const s = localStorage.getItem(STORAGE_CFG_KEY);
+      if (s) {
+        const p = JSON.parse(s);
+        if (p && p.brand && Array.isArray(p.categories) && p.categories.length && Array.isArray(p.materials) && p.materials.length) {
+          return {
+            ...def, ...p,
+            brand: { ...def.brand, ...(p.brand || {}) }, hero: { ...def.hero, ...(p.hero || {}) },
+            features: { ...def.features, ...(p.features || {}) }, integrations: { ...def.integrations, ...(p.integrations || {}) },
+            security: { ...def.security, ...(p.security || {}) }, legal: { ...(def.legal || {}), ...(p.legal || {}) },
+            swatches: (Array.isArray(p.swatches) && p.swatches.length) ? p.swatches : def.swatches,
+            addons: Array.isArray(p.addons) ? p.addons : def.addons,
+            howSteps: (Array.isArray(p.howSteps) && p.howSteps.length) ? p.howSteps : def.howSteps
+          };
+        }
+      }
+    } catch (e) {}
+    return def;
+  }
+
+  let appConfig = loadConfig();
+  const saveDraftConfig = () => { try { localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(appConfig)); } catch (e) {} };
+  const loadOrders = () => { try { const a = JSON.parse(localStorage.getItem(STORAGE_ORD_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+  const saveOrders = (list) => { try { localStorage.setItem(STORAGE_ORD_KEY, JSON.stringify(list)); } catch (e) {} };
+
+  const state = {
+    view: "catalog", catId: appConfig.categories[0].id, variantIdx: 1, area: 6,
+    materialId: appConfig.materials[0].id, swatchIdx: 0, doubleSide: false, heavyDirt: false,
+    addons: new Set(), addonsOpen: false, qty: 1, cart: [], contactWay: "Telegram",
+    photos: [], displayedPrice: 0, priceRaf: null, ownerAuthed: false
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  function safeHex(hex, fb = "#2F6BFF") {
+    const t = String(hex || "").trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(t)) return t;
+    if (/^#[0-9a-fA-F]{3}$/.test(t)) return "#" + t.slice(1).split("").map(c => c + c).join("");
+    return fb;
+  }
+  const isSafeLogoUrl = (u) => /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(String(u || ""));
+  const formatMins = (m) => m < 60 ? `~${m} мин` : (m % 60 ? `~${Math.floor(m/60)} ч ${m%60} мин` : `~${Math.floor(m/60)} ч`);
+
+  // === 3D STUDIO ENGINE ===
+  let scene, camera, renderer, modelGroup;
+  let fabricMaps, velvetMaps, leatherMaps, woodMaps, quiltMaps, knitMaps, carpetMaps, contactShadowTex;
+  let targetRotY = -0.40, curRotY = -0.40, targetRotX = 0.23, curRotX = 0.23;
+  let dragging3D = false, lastX = 0, lastY = 0, threeOk = false, threeFailed = false, stageVisible = true, rebuildRaf = null;
+
+  const getActiveMaterialSpec = () => appConfig.materials.find(m => m.id === state.materialId) || appConfig.materials[0];
+  const getCat = () => appConfig.categories.find(c => c.id === state.catId) || appConfig.categories[0];
+
+  function fastHash(x, y) { let n = (x * 374761393 + y * 668265263) | 0; n = (n ^ (n >> 13)) * 1274126177; return ((n ^ (n >> 16)) >>> 0) / 4294967295; }
+  function mkCanv(n, s) { return Array.from({ length: n }, () => { const c = document.createElement("canvas"); c.width = c.height = s; return [c, c.getContext("2d")]; }); }
+  function makeCanvasTex(c, isSRGB, rx = 1, ry = 1) {
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+    if (isSRGB) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+  }
+
+  function makeFabricTextures() {
+    const size = 256, [[cCol, ctxC], [cBmp, ctxB], [cRgh, ctxR]] = mkCanv(3, size);
+    const imgC = ctxC.createImageData(size, size), imgB = ctxB.createImageData(size, size), imgR = ctxR.createImageData(size, size), dC = imgC.data, dB = imgB.data, dR = imgR.data;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const cx = x >> 3, cy = y >> 3, lx = (x & 7) / 8, ly = (y & 7) / 8, isWarp = ((cx + cy) & 1) === 0;
+      const arch = isWarp ? Math.sin(lx * Math.PI) * (0.65 + 0.35 * Math.sin(ly * Math.PI)) : Math.sin(ly * Math.PI) * (0.65 + 0.35 * Math.sin(lx * Math.PI));
+      const twist = Math.sin(((isWarp ? ly : lx) * 3 + (isWarp ? lx : ly) * 0.4) * Math.PI * 2) * 0.10;
+      const h = Math.max(0, Math.min(1, arch * 0.88 + twist + (fastHash(isWarp ? cx : cy, isWarp ? 17 : 53) - 0.5) * 0.10 + (fastHash(x, y) - 0.5) * 0.06)), idx = (y * size + x) * 4;
+      dC[idx] = dC[idx+1] = dC[idx+2] = Math.max(210, Math.min(255, Math.round(215 + h * 40))); dC[idx+3] = 255;
+      dB[idx] = dB[idx+1] = dB[idx+2] = Math.max(15, Math.min(250, Math.round(30 + h * 215))); dB[idx+3] = 255;
+      dR[idx] = dR[idx+1] = dR[idx+2] = Math.max(165, Math.min(245, Math.round(235 - h * 52))); dR[idx+3] = 255;
+    }
+    ctxC.putImageData(imgC, 0, 0); ctxB.putImageData(imgB, 0, 0); ctxR.putImageData(imgR, 0, 0);
+    return { map: makeCanvasTex(cCol, true), bumpMap: makeCanvasTex(cBmp, false), roughnessMap: makeCanvasTex(cRgh, false) };
+  }
+
+  function makeVelvetTextures() {
+    const size = 256, [[cCol, ctxC], [cBmp, ctxB]] = mkCanv(2, size);
+    ctxC.fillStyle = "#EDEDED"; ctxC.fillRect(0, 0, size, size); ctxB.fillStyle = "#888888"; ctxB.fillRect(0, 0, size, size);
+    for (let i = 0; i < 120; i++) {
+      const x = Math.random() * size, y = Math.random() * size, rx = 10 + Math.random() * 24, ry = 6 + Math.random() * 14, g = ctxC.createRadialGradient(x, y, 1, x, y, rx);
+      g.addColorStop(0, Math.random() > 0.48 ? "rgba(255,255,255,0.14)" : "rgba(218,218,218,0.12)"); g.addColorStop(1, "rgba(235,235,235,0)");
+      ctxC.fillStyle = g; ctxC.beginPath(); ctxC.ellipse(x, y, rx, ry, 0.35 + (Math.random() - 0.5) * 0.4, 0, Math.PI * 2); ctxC.fill();
+    }
+    const imgC = ctxC.getImageData(0, 0, size, size), imgB = ctxB.getImageData(0, 0, size, size), dC = imgC.data, dB = imgB.data;
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const v = fastHash(x, y) - 0.5, i = (y * size + x) * 4, dc = Math.round(v * 14);
+      dC[i] = Math.max(218, Math.min(255, dC[i] + dc)); dC[i+1] = Math.max(218, Math.min(255, dC[i+1] + dc)); dC[i+2] = Math.max(218, Math.min(255, dC[i+2] + dc));
+      dB[i] = dB[i+1] = dB[i+2] = Math.max(40, Math.min(220, 132 + Math.round(v * 85)));
+    }
+    ctxC.putImageData(imgC, 0, 0); ctxB.putImageData(imgB, 0, 0);
+    return { map: makeCanvasTex(cCol, true), bumpMap: makeCanvasTex(cBmp, false) };
+  }
+
+  function makeLeatherTextures() {
+    const size = 256, [[cCol, ctxC], [cBmp, ctxB], [cRgh, ctxR]] = mkCanv(3, size);
+    ctxC.fillStyle = "#DFDFDF"; ctxC.fillRect(0, 0, size, size); ctxB.fillStyle = "#5A5A5A"; ctxB.fillRect(0, 0, size, size); ctxR.fillStyle = "#A4A4A4"; ctxR.fillRect(0, 0, size, size);
+    for (let i = 0; i < 1400; i++) {
+      const x = Math.random() * size, y = Math.random() * size, rx = 1.6 + Math.random() * 2.8, ry = 1.4 + Math.random() * 2.4, rot = Math.random() * Math.PI;
+      ctxC.fillStyle = "rgba(255,255,255,0.22)"; ctxC.beginPath(); ctxC.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); ctxC.fill();
+      ctxC.fillStyle = "rgba(255,255,255,0.16)"; ctxC.beginPath(); ctxC.ellipse(x - 0.5, y - 0.5, rx * 0.6, ry * 0.6, rot, 0, Math.PI * 2); ctxC.fill();
+      ctxB.fillStyle = "rgba(218,218,218,0.34)"; ctxB.beginPath(); ctxB.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); ctxB.fill();
+      ctxR.fillStyle = "rgba(72,72,72,0.32)"; ctxR.beginPath(); ctxR.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); ctxR.fill();
+    }
+    return { map: makeCanvasTex(cCol, true, 1.4, 1.4), bumpMap: makeCanvasTex(cBmp, false, 1.4, 1.4), roughnessMap: makeCanvasTex(cRgh, false, 1.4, 1.4) };
+  }
+
+  function makeLightWoodTextures() {
+    const size = 256, [[cCol, ctxC], [cBmp, ctxB], [cRgh, ctxR]] = mkCanv(3, size);
+    ctxC.fillStyle = "#DEC6A4"; ctxC.fillRect(0, 0, size, size); ctxB.fillStyle = "#888888"; ctxB.fillRect(0, 0, size, size); ctxR.fillStyle = "#7D7D7D"; ctxR.fillRect(0, 0, size, size);
+    for (let i = 0; i < 36; i++) { ctxC.fillStyle = Math.random() > 0.5 ? "rgba(186,150,108,0.16)" : "rgba(242,226,202,0.18)"; ctxC.fillRect(0, (i / 36) * size, size, 2 + Math.random() * 8); }
+    for (let i = 0; i < 190; i++) {
+      const y0 = Math.random() * size, amp = 0.8 + Math.random() * 2.8, freq = 0.015 + Math.random() * 0.025, phase = Math.random() * Math.PI * 2, alpha = 0.07 + Math.random() * 0.14, dark = Math.random() > 0.3;
+      ctxC.strokeStyle = dark ? `rgba(148,110,70,${alpha})` : `rgba(248,236,214,${alpha * 0.8})`; ctxC.lineWidth = 0.6 + Math.random() * 1.1;
+      ctxB.strokeStyle = dark ? `rgba(56,56,56,${alpha * 1.9})` : `rgba(188,188,188,${alpha})`; ctxB.lineWidth = ctxC.lineWidth;
+      ctxR.strokeStyle = dark ? `rgba(148,148,148,${alpha * 1.6})` : `rgba(92,92,92,${alpha})`; ctxR.lineWidth = ctxC.lineWidth;
+      [ctxC, ctxB, ctxR].forEach(ctx => { ctx.beginPath(); for (let x = 0; x <= size; x += 12) { const yy = y0 + Math.sin(x * freq + phase) * amp; if (x === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy); } ctx.stroke(); });
+    }
+    [[68, 72, 12, 4.5], [186, 182, 15, 5.5], [130, 222, 9, 3.5]].forEach(([kx, ky, rx, ry]) => {
+      for (let r = 1.6; r >= 0.3; r -= 0.4) {
+        ctxC.strokeStyle = `rgba(130,94,56,${0.18 * (1.7 - r)})`; ctxC.lineWidth = 0.9; ctxC.beginPath(); ctxC.ellipse(kx, ky, rx * r, ry * r, 0.05, 0, Math.PI * 2); ctxC.stroke();
+        ctxB.strokeStyle = `rgba(52,52,52,${0.25 * (1.7 - r)})`; ctxB.lineWidth = 0.9; ctxB.beginPath(); ctxB.ellipse(kx, ky, rx * r, ry * r, 0.05, 0, Math.PI * 2); ctxB.stroke();
+      }
+      const gK = ctxC.createRadialGradient(kx, ky, 0.5, kx, ky, rx * 0.45); gK.addColorStop(0, "rgba(122,86,52,0.50)"); gK.addColorStop(1, "rgba(122,86,52,0)");
+      ctxC.fillStyle = gK; ctxC.beginPath(); ctxC.ellipse(kx, ky, rx * 0.45, ry * 0.45, 0.05, 0, Math.PI * 2); ctxC.fill();
+    });
+    return { map: makeCanvasTex(cCol, true, 0.85, 0.85), bumpMap: makeCanvasTex(cBmp, false, 0.85, 0.85), roughnessMap: makeCanvasTex(cRgh, false, 0.85, 0.85) };
+  }
+
+  function makeQuiltTextures() {
+    const size = 256, step = 32, [[cCol, ctxC], [cBmp, ctxB], [cRgh, ctxR]] = mkCanv(3, size);
+    ctxC.fillStyle = "#FAFBFD"; ctxC.fillRect(0, 0, size, size); ctxB.fillStyle = "#CECECE"; ctxB.fillRect(0, 0, size, size); ctxR.fillStyle = "#8C8C8C"; ctxR.fillRect(0, 0, size, size);
+    for (let y = -step; y <= size + step; y += step) for (let x = -step; x <= size + step; x += step) {
+      const cx = x + step * 0.5, cy = y + step * 0.5;
+      const gB = ctxB.createRadialGradient(cx, cy, 1.5, cx, cy, step * 0.52); gB.addColorStop(0, "rgba(255,255,255,0.96)"); gB.addColorStop(0.68, "rgba(215,215,215,0.45)"); gB.addColorStop(1, "rgba(90,90,90,0)");
+      ctxB.fillStyle = gB; ctxB.beginPath(); ctxB.arc(cx, cy, step * 0.52, 0, Math.PI * 2); ctxB.fill();
+      const gR = ctxR.createRadialGradient(cx, cy, 1, cx, cy, step * 0.45); gR.addColorStop(0, "rgba(88,88,88,0.88)"); gR.addColorStop(1, "rgba(170,170,170,0)");
+      ctxR.fillStyle = gR; ctxR.beginPath(); ctxR.arc(cx, cy, step * 0.45, 0, Math.PI * 2); ctxR.fill();
+    }
+    const dl = (ctx, col, w, dash = []) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash); for (let i = -size; i <= size * 2; i += step) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + size, size); ctx.stroke(); ctx.beginPath(); ctx.moveTo(i, size); ctx.lineTo(i + size, 0); ctx.stroke(); } ctx.restore(); };
+    dl(ctxB, "rgba(48,48,48,0.78)", 3.5); dl(ctxB, "rgba(18,18,18,0.92)", 1.3); dl(ctxC, "rgba(196,204,218,0.68)", 1.9); dl(ctxC, "rgba(164,174,192,0.80)", 0.9, [2, 2]); dl(ctxR, "rgba(220,220,220,0.85)", 2.6);
+    for (let y = 0; y <= size; y += step / 2) for (let x = 0; x <= size; x += step / 2) {
+      if (((x / (step / 2)) + (y / (step / 2))) % 2 !== 0) continue;
+      const gD = ctxB.createRadialGradient(x, y, 0.4, x, y, 5); gD.addColorStop(0, "rgba(8,8,8,0.96)"); gD.addColorStop(0.55, "rgba(60,60,60,0.52)"); gD.addColorStop(1, "rgba(60,60,60,0)");
+      ctxB.fillStyle = gD; ctxB.beginPath(); ctxB.arc(x, y, 5, 0, Math.PI * 2); ctxB.fill();
+      const gS = ctxC.createRadialGradient(x, y, 0.4, x, y, 4); gS.addColorStop(0, "rgba(174,185,204,0.82)"); gS.addColorStop(1, "rgba(174,185,204,0)");
+      ctxC.fillStyle = gS; ctxC.beginPath(); ctxC.arc(x, y, 4, 0, Math.PI * 2); ctxC.fill();
+    }
+    return { map: makeCanvasTex(cCol, true), bumpMap: makeCanvasTex(cBmp, false), roughnessMap: makeCanvasTex(cRgh, false) };
+  }
+
+  function makeKnitTextures() {
+    const size = 128, [[cCol, ctxC], [cBmp, ctxB]] = mkCanv(2, size), imgC = ctxC.createImageData(size, size), imgB = ctxB.createImageData(size, size);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const h = (0.5 + 0.5 * Math.sin(x * Math.PI * 0.5)) * 0.55 + (0.5 + 0.5 * Math.sin((y + (x % 4 < 2 ? 0 : 2)) * Math.PI * 0.5)) * 0.45, idx = (y * size + x) * 4;
+      imgC.data[idx] = imgC.data[idx+1] = imgC.data[idx+2] = Math.round(234 + h * 20); imgC.data[idx+3] = 255;
+      imgB.data[idx] = imgB.data[idx+1] = imgB.data[idx+2] = Math.round(90 + h * 110); imgB.data[idx+3] = 255;
+    }
+    ctxC.putImageData(imgC, 0, 0); ctxB.putImageData(imgB, 0, 0);
+    return { map: makeCanvasTex(cCol, true, 6, 6), bumpMap: makeCanvasTex(cBmp, false, 6, 6) };
+  }
+
+  function makeCarpetTextures() {
+    const size = 256, [[cCol, ctxC], [cBmp, ctxB]] = mkCanv(2, size), imgC = ctxC.createImageData(size, size), imgB = ctxB.createImageData(size, size);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+      const loop = Math.sin(((x & 3) / 4) * Math.PI) * Math.sin(((y & 3) / 4) * Math.PI);
+      const h = Math.max(0, Math.min(1, loop * 0.58 + fastHash(x >> 2, y >> 2) * 0.28 + fastHash(x, y) * 0.14)), idx = (y * size + x) * 4;
+      imgC.data[idx] = imgC.data[idx+1] = imgC.data[idx+2] = Math.round(202 + h * 53); imgC.data[idx+3] = 255;
+      imgB.data[idx] = imgB.data[idx+1] = imgB.data[idx+2] = Math.round(25 + h * 225); imgB.data[idx+3] = 255;
+    }
+    ctxC.putImageData(imgC, 0, 0); ctxB.putImageData(imgB, 0, 0);
+    return { map: makeCanvasTex(cCol, true), bumpMap: makeCanvasTex(cBmp, false) };
+  }
+
+  function makeContactShadowTex() {
+    const [[c, ctx]] = mkCanv(1, 256), g = ctx.createRadialGradient(128, 128, 12, 128, 128, 124);
+    g.addColorStop(0, "rgba(15, 23, 42, 0.27)"); g.addColorStop(0.48, "rgba(15, 23, 42, 0.12)"); g.addColorStop(0.82, "rgba(15, 23, 42, 0.03)"); g.addColorStop(1, "rgba(15, 23, 42, 0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+  }
+
+  function computeSheenColor(baseCol, isVelvet) {
+    const hsl = { h: 0, s: 0, l: 0 }; baseCol.getHSL(hsl);
+    return new THREE.Color().setHSL(hsl.h, Math.max(0.04, hsl.s * (isVelvet ? 0.84 : 0.74)), Math.min(0.95, hsl.l + (isVelvet ? 0.26 : 0.20)));
+  }
+
+  function createUpholsteryMat(shade = 1.0, customHex = null) {
+    const sw = appConfig.swatches[state.swatchIdx] || appConfig.swatches[0], m = getActiveMaterialSpec();
+    const baseCol = new THREE.Color(customHex || safeHex(sw.hex, "#8F99A6")).multiplyScalar(shade);
+    const isLeather = m.id === "leather", isVelvet = m.id === "velvet", maps = isLeather ? leatherMaps : (isVelvet ? velvetMaps : fabricMaps);
+    return new THREE.MeshPhysicalMaterial({
+      color: baseCol, map: maps.map, bumpMap: maps.bumpMap, roughnessMap: maps.roughnessMap || null,
+      bumpScale: isLeather ? 0.007 : (isVelvet ? 0.0075 : 0.017), roughness: isLeather ? 0.36 : (isVelvet ? 0.70 : 0.86),
+      metalness: isLeather ? 0.04 : (isVelvet ? 0.02 : 0.0), sheen: isLeather ? 0.0 : (isVelvet ? 0.94 : 0.82),
+      sheenRoughness: isVelvet ? 0.36 : 0.46, sheenColor: computeSheenColor(baseCol, isVelvet),
+      clearcoat: isLeather ? 0.34 : 0.0, clearcoatRoughness: 0.30, envMapIntensity: isLeather ? 1.05 : 0.72
+    });
+  }
+
+  function createSharedMaterials() {
+    const sw = appConfig.swatches[state.swatchIdx] || appConfig.swatches[0], swHex = safeHex(sw.hex, "#8F99A6");
+    const pillowCol = new THREE.Color(swHex).lerp(new THREE.Color(0xF6F3ED), 0.56);
+    const carpetCol = new THREE.Color(swHex), carpetLight = carpetCol.clone().lerp(new THREE.Color(0xF8F7F4), 0.22), carpetDark = carpetCol.clone().multiplyScalar(0.84);
+    const accentCol = new THREE.Color(safeHex(appConfig.brand.accent, "#2F6BFF"));
+    return {
+      main: createUpholsteryMat(1.0), light: createUpholsteryMat(1.06), dark: createUpholsteryMat(0.86),
+      piping: createUpholsteryMat(0.75), button: createUpholsteryMat(0.72),
+      accentPillow: createUpholsteryMat(1.0, "#" + pillowCol.getHexString()), accentPiping: createUpholsteryMat(0.80, "#" + pillowCol.getHexString()),
+      wood: new THREE.MeshPhysicalMaterial({ map: woodMaps.map, bumpMap: woodMaps.bumpMap, bumpScale: 0.008, roughnessMap: woodMaps.roughnessMap, roughness: 0.54, metalness: 0.02, clearcoat: 0.45, clearcoatRoughness: 0.20, envMapIntensity: 0.95 }),
+      brass: new THREE.MeshPhysicalMaterial({ color: 0xD2B478, metalness: 0.78, roughness: 0.34, clearcoat: 0.10, clearcoatRoughness: 0.24, envMapIntensity: 0.95 }),
+      felt: new THREE.MeshStandardMaterial({ color: 0x2F343D, roughness: 0.96, metalness: 0.0 }),
+      steel: new THREE.MeshPhysicalMaterial({ color: 0x202630, roughness: 0.34, metalness: 0.80, clearcoat: 0.12, envMapIntensity: 0.95 }),
+      chrome: new THREE.MeshPhysicalMaterial({ color: 0xDCE2EB, roughness: 0.24, metalness: 0.88, clearcoat: 0.12, envMapIntensity: 1.05 }),
+      quilt: new THREE.MeshPhysicalMaterial({ color: 0xFCFDFF, map: quiltMaps.map, bumpMap: quiltMaps.bumpMap, bumpScale: 0.030, roughnessMap: quiltMaps.roughnessMap, roughness: 0.58, metalness: 0.0, sheen: 0.85, sheenRoughness: 0.34, sheenColor: new THREE.Color(0xFFFFFF), clearcoat: 0.10, clearcoatRoughness: 0.42, envMapIntensity: 0.78 }),
+      orthoPillow: new THREE.MeshPhysicalMaterial({ color: 0xFAFBFD, map: knitMaps.map, bumpMap: knitMaps.bumpMap, bumpScale: 0.008, roughness: 0.56, metalness: 0.0, sheen: 0.82, sheenRoughness: 0.32, sheenColor: new THREE.Color(0xFFFFFF), clearcoat: 0.06, clearcoatRoughness: 0.45, envMapIntensity: 0.72 }),
+      mattressSide: createUpholsteryMat(1.0, "#" + new THREE.Color(swHex).lerp(new THREE.Color(0xEFF3F8), 0.36).getHexString()),
+      mattressAccentPiping: new THREE.MeshPhysicalMaterial({ color: accentCol, roughness: 0.40, metalness: 0.05, sheen: 0.55, sheenColor: accentCol.clone().lerp(new THREE.Color(0xFFFFFF), 0.42) }),
+      carpetMain: new THREE.MeshPhysicalMaterial({ color: carpetCol, map: carpetMaps.map, bumpMap: carpetMaps.bumpMap, bumpScale: 0.022, roughness: 0.90, sheen: 0.65, sheenRoughness: 0.55, sheenColor: computeSheenColor(carpetCol, false) }),
+      carpetLight: new THREE.MeshPhysicalMaterial({ color: carpetLight, map: carpetMaps.map, bumpMap: carpetMaps.bumpMap, bumpScale: 0.022, roughness: 0.90, sheen: 0.65, sheenRoughness: 0.55, sheenColor: computeSheenColor(carpetLight, false) }),
+      carpetDark: new THREE.MeshPhysicalMaterial({ color: carpetDark, map: carpetMaps.map, bumpMap: carpetMaps.bumpMap, bumpScale: 0.022, roughness: 0.92, sheen: 0.55, sheenRoughness: 0.55, sheenColor: computeSheenColor(carpetDark, false) })
+    };
+  }
+
+  function enableShadows(mesh, cast = true, receive = true) { mesh.castShadow = cast; mesh.receiveShadow = receive; return mesh; }
+
+  function computeSmoothNormals(geo) {
+    geo.computeVertexNormals();
+    const pos = geo.attributes.position, norm = geo.attributes.normal, map = new Map();
+    for (let i = 0; i < pos.count; i++) {
+      const k = `${Math.round(pos.getX(i) * 2000)},${Math.round(pos.getY(i) * 2000)},${Math.round(pos.getZ(i) * 2000)}`;
+      let a = map.get(k); if (!a) { a = [0, 0, 0]; map.set(k, a); }
+      a[0] += norm.getX(i); a[1] += norm.getY(i); a[2] += norm.getZ(i);
+    }
+    for (let i = 0; i < pos.count; i++) {
+      const k = `${Math.round(pos.getX(i) * 2000)},${Math.round(pos.getY(i) * 2000)},${Math.round(pos.getZ(i) * 2000)}`;
+      const a = map.get(k), len = Math.hypot(a[0], a[1], a[2]) || 1;
+      norm.setXYZ(i, a[0] / len, a[1] / len, a[2] / len);
+    }
+    norm.needsUpdate = true; return geo;
+  }
+
+  function applyBoxUVs(geo, scale = 3.6) {
+    const pos = geo.attributes.position, norm = geo.attributes.normal; let uv = geo.attributes.uv;
+    if (!uv) { uv = new THREE.BufferAttribute(new Float32Array(pos.count * 2), 2); geo.setAttribute("uv", uv); }
+    if (!geo.index) {
+      for (let i = 0; i < pos.count; i += 3) {
+        const ax = Math.abs(norm.getX(i) + norm.getX(i+1) + norm.getX(i+2)), ay = Math.abs(norm.getY(i) + norm.getY(i+1) + norm.getY(i+2)), az = Math.abs(norm.getZ(i) + norm.getZ(i+1) + norm.getZ(i+2));
+        const mode = (ay >= ax && ay >= az) ? 0 : (ax >= ay && ax >= az) ? 1 : 2;
+        for (let k = 0; k < 3; k++) {
+          const vi = i + k, x = pos.getX(vi), y = pos.getY(vi), z = pos.getZ(vi);
+          if (mode === 0) uv.setXY(vi, x * scale, z * scale); else if (mode === 1) uv.setXY(vi, z * scale, y * scale); else uv.setXY(vi, x * scale, y * scale);
+        }
+      }
+    } else {
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), nx = Math.abs(norm.getX(i)), ny = Math.abs(norm.getY(i)), nz = Math.abs(norm.getZ(i));
+        if (ny >= nx && ny >= nz) uv.setXY(i, x * scale, z * scale); else if (nx >= ny && nx >= nz) uv.setXY(i, z * scale, y * scale); else uv.setXY(i, x * scale, y * scale);
+      }
+    }
+    uv.needsUpdate = true; return geo;
+  }
+
+  function createSculptedBox(w, h, d, radius, opts = {}) {
+    const r = Math.min(radius, w * 0.45, h * 0.45, d * 0.45), segs = opts.segments || ((opts.tufts && opts.tufts.length) ? 8 : 5), geo = new RoundedBoxGeometry(w, h, d, segs, r), pos = geo.attributes.position;
+    const crownY = opts.crownY || 0, crownZ = opts.crownZ || 0, pinch = opts.pinch || 0, tufts = opts.tufts || [], hw = w * 0.5, hh = h * 0.5, hd = d * 0.5;
+    if (crownY > 0 || crownZ > 0 || pinch > 0 || tufts.length) {
+      for (let i = 0; i < pos.count; i++) {
+        let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), nx = x / hw, ny = y / hh, nz = z / hd;
+        if (crownY > 0) y += (y > 0 ? 1 : -0.25) * Math.max(0, 1 - nx * nx) * Math.max(0, 1 - nz * nz) * crownY;
+        if (crownZ > 0) z += (z >= 0 ? 1 : -1) * Math.max(0, 1 - nx * nx) * Math.max(0, 1 - ny * ny) * crownZ;
+        if (pinch > 0) z *= 1 - pinch * Math.pow(Math.max(Math.abs(nx), Math.abs(ny)), 2.1) * (1 - Math.abs(nz) * 0.45);
+        for (let t = 0; t < tufts.length; t++) {
+          const tf = tufts[t];
+          if (tf.axis === "y" && y > 0) { const dist = Math.hypot((x - tf.x) / tf.r, (z - tf.z) / tf.r); if (dist < 1.8) y -= Math.exp(-dist * dist * 2.4) * tf.depth; }
+          else if (tf.axis !== "y" && z > 0) { const dist = Math.hypot((x - tf.x) / tf.r, (y - tf.y) / tf.r); if (dist < 1.8) z -= Math.exp(-dist * dist * 2.4) * tf.depth; }
+        }
+        pos.setXYZ(i, x, y, z);
+      }
+      computeSmoothNormals(geo);
+    }
+    applyBoxUVs(geo, opts.uvScale || 3.6); return geo;
+  }
+
+  function createTurnedLeg(height, matWood, matBrass, matFelt, scaleR = 1.0) {
+    const legGroup = new THREE.Group(), felt = new THREE.Mesh(new THREE.CylinderGeometry(0.0155 * scaleR, 0.0155 * scaleR, 0.004, 18), matFelt);
+    felt.position.y = 0.002; enableShadows(felt, false, true); legGroup.add(felt);
+    const bPts = [[0.001, 0.004], [0.016*scaleR, 0.004], [0.0172*scaleR, 0.009], [0.0198*scaleR, 0.038], [0.0204*scaleR, 0.040], [0.001, 0.0402]].map(p => new THREE.Vector2(p[0], p[1]));
+    legGroup.add(enableShadows(new THREE.Mesh(new THREE.LatheGeometry(bPts, 20), matBrass)));
+    const topY = height + 0.026, wPts = [[0.001, 0.0405], [0.0196*scaleR, 0.0405], [0.0205*scaleR, 0.044], [0.0248*scaleR, height*0.56], [0.0298*scaleR, height*0.88], [0.0328*scaleR, height], [0.0338*scaleR, topY], [0.001, topY]].map(p => new THREE.Vector2(p[0], p[1]));
+    const woodGeo = new THREE.LatheGeometry(wPts, 20), uv = woodGeo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * 0.55, uv.getX(i) * 0.35);
+    uv.needsUpdate = true; legGroup.add(enableShadows(new THREE.Mesh(woodGeo, matWood))); return legGroup;
+  }
+
+  function createExtrudedPolygon(points, targetH, cornerR, bevelSize, bevelThick, mat, uvScale = null) {
+    const shape = new THREE.Shape(), n = points.length;
+    for (let i = 0; i < n; i++) {
+      const prev = points[(i - 1 + n) % n], curr = points[i], next = points[(i + 1) % n];
+      const v1x = prev[0] - curr[0], v1y = prev[1] - curr[1], v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+      const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y), cr = Math.min(cornerR, l1 * 0.4, l2 * 0.4);
+      const p1x = curr[0] + (v1x / l1) * cr, p1y = curr[1] + (v1y / l1) * cr, p2x = curr[0] + (v2x / l2) * cr, p2y = curr[1] + (v2y / l2) * cr;
+      if (i === 0) shape.moveTo(p1x, p1y); else shape.lineTo(p1x, p1y);
+      shape.quadraticCurveTo(curr[0], curr[1], p2x, p2y);
+    }
+    shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.008, targetH - bevelThick * 2), bevelEnabled: true, bevelThickness: bevelThick, bevelSize, bevelSegments: 4, curveSegments: 8 });
+    geo.rotateX(Math.PI / 2); geo.computeBoundingBox(); geo.translate(0, -geo.boundingBox.min.y, 0);
+    if (uvScale) applyBoxUVs(geo, uvScale);
+    return enableShadows(new THREE.Mesh(geo, mat));
+  }
+
+  function createBeveledPlinth(w, d, h, cornerR, matWood) {
+    const hw = w * 0.5 - 0.012, hd = d * 0.5 - 0.012;
+    return createExtrudedPolygon([[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]], h, cornerR, 0.012, 0.012, matWood);
+  }
+
+  function createPipingLoop(w, d, cornerR, pipeR, matPiping) {
+    const hw = w * 0.5, hd = d * 0.5, r = Math.min(cornerR, hw * 0.45, hd * 0.45), pts = [];
+    [{ cx: hw - r, cz: hd - r, a0: 0, a1: Math.PI / 2 }, { cx: -hw + r, cz: hd - r, a0: Math.PI / 2, a1: Math.PI },
+     { cx: -hw + r, cz: -hd + r, a0: Math.PI, a1: Math.PI * 1.5 }, { cx: hw - r, cz: -hd + r, a0: Math.PI * 1.5, a1: Math.PI * 2 }].forEach(({ cx, cz, a0, a1 }) => {
+      for (let i = 0; i <= 5; i++) { const a = a0 + (a1 - a0) * (i / 5); pts.push(new THREE.Vector3(cx + Math.cos(a) * r, 0, cz + Math.sin(a) * r)); }
+    });
+    return enableShadows(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true, "centripetal", 0.35), 64, pipeR, 8, true), matPiping));
+  }
+
+  function createFittedBoxPiping(w, d, boxR, offsetFromFace, pipeR, matPiping) {
+    const dc = Math.min(boxR, Math.max(0.002, offsetFromFace)), inset = Math.max(0, (boxR - Math.sqrt(Math.max(0, boxR * boxR - (boxR - dc) * (boxR - dc)))) - pipeR * 0.32);
+    return createPipingLoop(Math.max(0.04, w - inset * 2), Math.max(0.04, d - inset * 2), Math.max(0.008, boxR - inset), pipeR, matPiping);
+  }
+
+  function createContactShadow(w, d, cx = 0, cz = 0, y = 0.002) {
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false, opacity: 0.78 }));
+    sh.rotation.x = -Math.PI / 2; sh.position.set(cx, y, cz); return sh;
+  }
+
+  function createTuftButton(matButton) { const cap = new THREE.Mesh(new THREE.SphereGeometry(0.0155, 14, 10), matButton); cap.scale.set(1, 1, 0.44); return enableShadows(cap); }
+
+  function addPipedSeat(parent, w, h, d, r, x, y, z, crownY, matBody, matPipe, uvScale = 3.6) {
+    const m = enableShadows(new THREE.Mesh(createSculptedBox(w, h, d, r, { crownY, uvScale }), matBody)); m.position.set(x, y, z); parent.add(m);
+    const off = r * 0.30, pR = Math.min(0.0078, r * 0.14);
+    const tp = createFittedBoxPiping(w, d, r, off, pR, matPipe); tp.position.set(x, y + h * 0.5 - off, z); parent.add(tp);
+    const bp = createFittedBoxPiping(w, d, r, off, pR, matPipe); bp.position.set(x, y - h * 0.5 + off, z); parent.add(bp);
+    return m;
+  }
+
+  function addTuftedBack(parent, w, h, d, r, x, y, z, rx, crownZ, tuftY, tuftR, tuftDepth, mats, uvScale = 3.6) {
+    const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.x = rx;
+    const tufts = [{ x: -w * 0.21, y: tuftY, r: tuftR, depth: tuftDepth }, { x: w * 0.21, y: tuftY, r: tuftR, depth: tuftDepth }];
+    g.add(enableShadows(new THREE.Mesh(createSculptedBox(w, h, d, r, { crownZ, tufts, uvScale }), mats.main)));
+    const off = r * 0.30, bp = createFittedBoxPiping(w, h, r, off, Math.min(0.0076, r * 0.16), mats.piping);
+    bp.rotation.x = Math.PI / 2; bp.position.z = d * 0.5 - off; g.add(bp);
+    tufts.forEach(tf => { const nx = tf.x / (w * 0.5), ny = tf.y / (h * 0.5), btn = createTuftButton(mats.button); btn.position.set(tf.x, tf.y, d * 0.5 + crownZ * (1 - nx * nx) * (1 - ny * ny) - tf.depth + 0.006); g.add(btn); });
+    parent.add(g);
+  }
+
+  function createSofa(shape, mats) {
+    const group = new THREE.Group(), seats = shape === "sofa2" ? 2 : shape === "sofa3" ? 3 : shape === "corner" ? 3 : 4;
+    const seatW = seats >= 4 ? 0.65 : 0.78, innerW = seats * seatW, armW = 0.21, totalW = innerW + armW * 2;
+    const LEG_H = 0.16, PLINTH_H = 0.042, DECK_H = 0.145, PLINTH_Y = LEG_H - 0.004, DECK_Y = LEG_H + PLINTH_H - 0.006, DECK_TOP = DECK_Y + DECK_H;
+    const placeLeg = (x, z, tx = 0, tz = 0) => { const l = createTurnedLeg(LEG_H, mats.wood, mats.brass, mats.felt); l.position.set(x, 0, z); l.rotation.set(tx, 0, tz); group.add(l); };
+    const makeBasePoints = (mx, zb0, zf0, zc0, ins) => {
+      const hw = totalW * 0.5 - mx - ins, zb = zb0 + ins, zf = zf0 - ins, zc = zc0 - ins, rOut = innerW * 0.5 - 0.01 - ins, rIn = innerW * 0.5 - seatW + 0.01 + ins;
+      if (shape === "corner") return [[-hw, zb], [hw, zb], [hw, zf], [rOut, zf], [rOut, zc], [rIn, zc], [rIn, zf], [-hw, zf]];
+      if (shape === "ushape") { const lIn = -innerW * 0.5 + seatW - 0.01 - ins, lOut = -innerW * 0.5 + 0.01 + ins; return [[-hw, zb], [hw, zb], [hw, zf], [rOut, zf], [rOut, zc], [rIn, zc], [rIn, zf], [lIn, zf], [lIn, zc], [lOut, zc], [lOut, zf], [-hw, zf]]; }
+      return [[-hw, zb], [hw, zb], [hw, zf], [-hw, zf]];
+    };
+    const plinth = createExtrudedPolygon(makeBasePoints(0.02, -0.45, 0.45, 1.15, 0.012), PLINTH_H, 0.04, 0.012, 0.012, mats.wood); plinth.position.y = PLINTH_Y; group.add(plinth);
+    const deck = createExtrudedPolygon(makeBasePoints(0.01, -0.47, 0.47, 1.18, 0.022), DECK_H, 0.046, 0.022, 0.024, mats.dark, 3.6); deck.position.y = DECK_Y; group.add(deck);
+    const backFrame = enableShadows(new THREE.Mesh(createSculptedBox(totalW - 0.02, 0.58, 0.15, 0.048, { uvScale: 3.6 }), mats.dark)); backFrame.position.set(0, DECK_Y + 0.28, -0.40); group.add(backFrame);
+
+    const armH = 0.47, armD = 0.96, armR = 0.064, armY = DECK_Y + armH * 0.5 - 0.005;
+    [-1, 1].forEach(side => {
+      const armX = side * (totalW * 0.5 - armW * 0.5);
+      const arm = enableShadows(new THREE.Mesh(createSculptedBox(armW, armH, armD, armR, { crownY: 0.008, uvScale: 3.6 }), mats.main)); arm.position.set(armX, armY, 0); group.add(arm);
+      const pipeOff = armR * 0.30, fp = createFittedBoxPiping(armW, armH, armR, pipeOff, 0.0082, mats.piping); fp.rotation.x = Math.PI / 2; fp.position.set(armX, armY, armD * 0.5 - pipeOff); group.add(fp);
+    });
+    const legX = totalW * 0.5 - 0.155;
+    placeLeg(-legX, 0.33, 0.045, -0.055); placeLeg(-legX, -0.33, -0.045, -0.055); placeLeg(legX, 0.33, 0.045, 0.055); placeLeg(legX, -0.33, -0.045, 0.055);
+    if (seats >= 3) { placeLeg(0, 0.31, 0.015, 0); placeLeg(0, -0.31, -0.015, 0); }
+
+    const seatH = 0.165, seatY = DECK_TOP + seatH * 0.5 - 0.010;
+    for (let i = 0; i < seats; i++) {
+      const cx = -innerW * 0.5 + seatW * 0.5 + i * seatW, isChaise = (shape === "corner" && i === seats - 1) || (shape === "ushape" && (i === 0 || i === seats - 1));
+      if (isChaise) { placeLeg(cx - seatW * 0.5 + 0.11, 1.03, 0.045, -0.025); placeLeg(cx + seatW * 0.5 - 0.11, 1.03, 0.045, 0.025); group.add(createContactShadow(seatW + 0.38, 1.08, cx, 0.78, 0.003)); }
+      addPipedSeat(group, seatW - 0.018, seatH, isChaise ? 1.54 : 0.80, 0.058, cx, seatY, isChaise ? 0.41 : 0.045, 0.018, mats.light, mats.piping, 3.6);
+      addTuftedBack(group, seatW - 0.026, 0.44, 0.21, 0.072, cx, DECK_TOP + seatH + 0.44 * 0.44 - 0.008, -0.235, -0.15, 0.016, 0.015, 0.056, 0.025, mats, 3.6);
+    }
+
+    const pW = 0.35, pH = 0.34, pD = 0.12, pR = 0.052, pg = new THREE.Group();
+    pg.position.set(-innerW * 0.5 + 0.195, DECK_TOP + seatH - 0.010 + pH * 0.44, -0.040); pg.rotation.set(-0.20, 0.48, 0.08);
+    pg.add(enableShadows(new THREE.Mesh(createSculptedBox(pW, pH, pD, pR, { crownZ: 0.024, pinch: 0.28, uvScale: 4.0 }), mats.accentPillow)));
+    const pPipe = createPipingLoop(pW - 0.010, pH - 0.010, pR - 0.004, 0.0068, mats.accentPiping); pPipe.rotation.x = Math.PI / 2; pg.add(pPipe); group.add(pg);
+
+    group.add(createContactShadow(totalW + 0.65, 1.46, 0, 0));
+    if (shape === "corner" || shape === "ushape") group.position.z = -0.18;
+    group.scale.setScalar(Math.min(1.04, 2.56 / totalW)); return group;
+  }
+
+  function createArmchair(shape, mats) {
+    const group = new THREE.Group();
+    if (shape === "pouf") {
+      const LEG_H = 0.145, PLINTH_H = 0.038, CUSH_H = 0.26, CUSH_R = 0.082, pW = 1.08, pD = 0.78, cushY = LEG_H + PLINTH_H + CUSH_H * 0.5 - 0.008, crownY = 0.016, tuftDepth = 0.024, pipeOff = CUSH_R * 0.30;
+      const plinth = createBeveledPlinth(pW - 0.04, pD - 0.04, PLINTH_H, 0.05, mats.wood); plinth.position.y = LEG_H - 0.004; group.add(plinth);
+      const cush = enableShadows(new THREE.Mesh(createSculptedBox(pW, CUSH_H, pD, CUSH_R, { crownY, tufts: [{ axis: "y", x: 0, z: 0, r: 0.085, depth: tuftDepth }], uvScale: 3.6 }), mats.light)); cush.position.set(0, cushY, 0); group.add(cush);
+      const topP = createFittedBoxPiping(pW, pD, CUSH_R, pipeOff, 0.008, mats.piping); topP.position.set(0, cushY + CUSH_H * 0.5 - pipeOff, 0); group.add(topP);
+      const botP = createFittedBoxPiping(pW, pD, CUSH_R, pipeOff, 0.008, mats.piping); botP.position.set(0, cushY - CUSH_H * 0.5 + pipeOff, 0); group.add(botP);
+      const btn = createTuftButton(mats.button); btn.rotation.x = -Math.PI / 2; btn.position.set(0, cushY + CUSH_H * 0.5 + crownY - tuftDepth + 0.005, 0); group.add(btn);
+      [[-0.41, 0.27, 0.05, -0.05], [-0.41, -0.27, -0.05, -0.05], [0.41, 0.27, 0.05, 0.05], [0.41, -0.27, -0.05, 0.05]].forEach(([x, z, rx, rz]) => { const l = createTurnedLeg(LEG_H, mats.wood, mats.brass, mats.felt); l.position.set(x, 0, z); l.rotation.set(rx, 0, rz); group.add(l); });
+      group.add(createContactShadow(1.52, 1.24, 0, 0)); group.scale.setScalar(1.24); return group;
+    }
+
+    const innerW = shape === "armchair_wide" ? 0.94 : 0.68, armW = 0.19, totalW = innerW + armW * 2, LEG_H = 0.16, PLINTH_H = 0.042, DECK_H = 0.145, PLINTH_Y = LEG_H - 0.004, DECK_Y = LEG_H + PLINTH_H - 0.006, DECK_TOP = DECK_Y + DECK_H;
+    const plinth = createBeveledPlinth(totalW - 0.04, 0.88, PLINTH_H, 0.04, mats.wood); plinth.position.y = PLINTH_Y; group.add(plinth);
+    const deck = enableShadows(new THREE.Mesh(createSculptedBox(totalW - 0.02, DECK_H, 0.92, 0.038, { uvScale: 3.6 }), mats.dark)); deck.position.set(0, DECK_Y + DECK_H * 0.5, 0); group.add(deck);
+    const backFrame = enableShadows(new THREE.Mesh(createSculptedBox(totalW - 0.02, 0.58, 0.14, 0.048, { uvScale: 3.6 }), mats.dark)); backFrame.position.set(0, DECK_Y + 0.28, -0.39); group.add(backFrame);
+
+    const armH = 0.46, armD = 0.94, armR = 0.064, armY = DECK_Y + armH * 0.5 - 0.005;
+    [-1, 1].forEach(side => {
+      const armX = side * (totalW * 0.5 - armW * 0.5);
+      const arm = enableShadows(new THREE.Mesh(createSculptedBox(armW, armH, armD, armR, { crownY: 0.008, uvScale: 3.6 }), mats.main)); arm.position.set(armX, armY, 0); group.add(arm);
+      const pipeOff = armR * 0.30, fp = createFittedBoxPiping(armW, armH, armR, pipeOff, 0.008, mats.piping); fp.rotation.x = Math.PI / 2; fp.position.set(armX, armY, armD * 0.5 - pipeOff); group.add(fp);
+    });
+
+    const seatH = 0.17, seatY = DECK_TOP + seatH * 0.5 - 0.010;
+    addPipedSeat(group, innerW - 0.016, seatH, 0.80, 0.060, 0, seatY, 0.045, 0.018, mats.light, mats.piping, 3.6);
+    addTuftedBack(group, innerW - 0.024, 0.46, 0.21, 0.072, 0, DECK_TOP + seatH + 0.46 * 0.44 - 0.008, -0.225, -0.16, 0.016, 0.03, 0.056, 0.025, mats, 3.6);
+
+    const lumW = Math.min(0.46, innerW * 0.66), lumH = 0.22, lumD = 0.11, lumR = 0.048, lg = new THREE.Group();
+    lg.position.set(0, seatY + seatH * 0.5 + lumH * 0.45, -0.072); lg.rotation.x = -0.20;
+    lg.add(enableShadows(new THREE.Mesh(createSculptedBox(lumW, lumH, lumD, lumR, { crownZ: 0.018, pinch: 0.24, uvScale: 4.0 }), mats.accentPillow)));
+    const lp = createPipingLoop(lumW - 0.010, lumH - 0.010, lumR - 0.004, 0.0064, mats.accentPiping); lp.rotation.x = Math.PI / 2; lg.add(lp); group.add(lg);
+
+    const lx = totalW * 0.5 - 0.14;
+    [[-lx, 0.32, 0.05, -0.055], [-lx, -0.32, -0.05, -0.055], [lx, 0.32, 0.05, 0.055], [lx, -0.32, -0.05, 0.055]].forEach(([x, z, rx, rz]) => { const l = createTurnedLeg(LEG_H, mats.wood, mats.brass, mats.felt); l.position.set(x, 0, z); l.rotation.set(rx, 0, rz); group.add(l); });
+    group.add(createContactShadow(totalW + 0.55, 1.42, 0, 0)); group.scale.setScalar(1.18); return group;
+  }
+
+  function createAnatomicalPillow(matPillow, matTrim) {
+    const g = new THREE.Group(), shape = new THREE.Shape();
+    shape.moveTo(-0.17, 0); shape.lineTo(0.17, 0); shape.quadraticCurveTo(0.195, 0.005, 0.195, 0.038);
+    shape.bezierCurveTo(0.195, 0.108, 0.135, 0.130, 0.075, 0.123); shape.bezierCurveTo(0.025, 0.116, -0.025, 0.082, -0.075, 0.094);
+    shape.bezierCurveTo(-0.13, 0.106, -0.195, 0.092, -0.195, 0.036); shape.quadraticCurveTo(-0.195, 0.004, -0.17, 0);
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.50, bevelEnabled: true, bevelThickness: 0.026, bevelSize: 0.026, bevelSegments: 5, curveSegments: 18 });
+    geo.rotateY(-Math.PI / 2); geo.computeBoundingBox(); const bb = geo.boundingBox;
+    geo.translate(-(bb.min.x + bb.max.x) * 0.5, -bb.min.y, -(bb.min.z + bb.max.z) * 0.5); applyBoxUVs(geo, 3.0);
+    g.add(enableShadows(new THREE.Mesh(geo, matPillow)));
+    const trim = createPipingLoop((bb.max.x - bb.min.x) - 0.030, (bb.max.z - bb.min.z) - 0.030, 0.044, 0.0052, matTrim); trim.position.y = 0.012; g.add(trim); return g;
+  }
+
+  function createMattress(shape, mats, isDoubleSide) {
+    const group = new THREE.Group(), idx = Number(shape.slice(1)) || 3, widths = [1.18, 1.62, 1.94, 2.22], w = widths[idx - 1] || 1.94, d = 2.10, baseY = 0.003;
+    const coreH = 0.225, coreR = 0.055, coreMesh = enableShadows(new THREE.Mesh(createSculptedBox(w, coreH, d, coreR, { uvScale: 3.4 }), mats.mattressSide));
+    coreMesh.position.set(0, baseY + coreH * 0.5, 0); group.add(coreMesh);
+    const topperW = w - 0.018, topperD = d - 0.018, topperH = 0.088, topperR = 0.038, topperY = baseY + coreH + topperH * 0.5 - 0.032;
+    const topperMesh = enableShadows(new THREE.Mesh(createSculptedBox(topperW, topperH, topperD, topperR, { crownY: 0.012, uvScale: 2.2 }), mats.quilt));
+    topperMesh.position.set(0, topperY, 0); group.add(topperMesh);
+    const tOff = topperR * 0.30, cOff = coreR * 0.30;
+    const upperPipe = createFittedBoxPiping(topperW, topperD, topperR, tOff, 0.0072, mats.piping); upperPipe.position.set(0, topperY + topperH * 0.5 - tOff, 0); group.add(upperPipe);
+    const joinPipe = createFittedBoxPiping(topperW, topperD, topperR, tOff, 0.0085, mats.piping); joinPipe.position.set(0, topperY - topperH * 0.5 + tOff, 0); group.add(joinPipe);
+    const botPipe = createFittedBoxPiping(w, d, coreR, cOff, isDoubleSide ? 0.011 : 0.0082, isDoubleSide ? mats.mattressAccentPiping : mats.piping); botPipe.position.set(0, baseY + cOff, 0); group.add(botPipe);
+    [-1, 1].forEach(side => {
+      [-0.50, 0.50].forEach(hz => {
+        const xb = side * (w * 0.5 - 0.004), curve = new THREE.CatmullRomCurve3([new THREE.Vector3(xb, 0.115, hz - 0.095), new THREE.Vector3(xb + side * 0.022, 0.115, hz - 0.045), new THREE.Vector3(xb + side * 0.022, 0.115, hz + 0.045), new THREE.Vector3(xb, 0.115, hz + 0.095)]);
+        group.add(enableShadows(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.0085, 8, false), mats.piping)));
+      });
+      [-0.22, 0.22].forEach(vz => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.012, 0.0032, 10, 20), mats.brass); ring.rotation.y = Math.PI / 2; ring.position.set(side * (w * 0.5 + 0.0026), 0.115, vz); group.add(ring);
+        const core = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.0024, 14), mats.felt); core.rotation.z = Math.PI / 2; core.position.set(side * (w * 0.5 + 0.0014), 0.115, vz); group.add(core);
+      });
+    });
+    const pCount = idx === 1 ? 1 : 2, topperTopY = topperY + topperH * 0.5 + 0.004;
+    for (let i = 0; i < pCount; i++) { const p = createAnatomicalPillow(mats.orthoPillow, mats.piping); p.position.set(pCount === 1 ? 0 : (i === 0 ? -w * 0.23 : w * 0.23), topperTopY, -d * 0.5 + 0.34); group.add(p); }
+    group.add(createContactShadow(w + 0.44, d + 0.44, 0, 0)); group.scale.setScalar(0.94); return group;
+  }
+
+  function createChair(shape, mats) {
+    const group = new THREE.Group();
+    if (shape === "office_chair") {
+      const hub = enableShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.050, 0.055, 20), mats.steel)); hub.position.y = 0.095; group.add(hub);
+      for (let i = 0; i < 5; i++) {
+        const ang = (i / 5) * Math.PI * 2, dx = Math.sin(ang), dz = Math.cos(ang);
+        const armCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(dx * 0.03, 0.102, dz * 0.03), new THREE.Vector3(dx * 0.17, 0.090, dz * 0.17), new THREE.Vector3(dx * 0.31, 0.058, dz * 0.31)]);
+        group.add(enableShadows(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 14, 0.017, 8, false), mats.chrome)));
+        const stem = enableShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.036, 10), mats.chrome)); stem.position.set(dx * 0.31, 0.046, dz * 0.31); group.add(stem);
+        const wheel = enableShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.032, 16), mats.felt));
+        wheel.rotation.order = "YXZ"; wheel.rotation.y = ang; wheel.rotation.z = Math.PI / 2; wheel.position.set(dx * 0.31, 0.026, dz * 0.31); group.add(wheel);
+      }
+      const sleeve = enableShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.032, 0.19, 16), mats.steel)); sleeve.position.y = 0.20; group.add(sleeve);
+      const piston = enableShadows(new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.20, 16), mats.chrome)); piston.position.y = 0.34; group.add(piston);
+      const mech = enableShadows(new THREE.Mesh(createSculptedBox(0.24, 0.052, 0.26, 0.018), mats.steel)); mech.position.set(0, 0.435, 0); group.add(mech);
+      addPipedSeat(group, 0.54, 0.105, 0.52, 0.042, 0, 0.505, 0.02, 0.016, mats.light, mats.piping, 3.8);
+      const spine = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0.43, -0.09), new THREE.Vector3(0, 0.45, -0.26), new THREE.Vector3(0, 0.62, -0.30), new THREE.Vector3(0, 0.84, -0.29)]);
+      group.add(enableShadows(new THREE.Mesh(new THREE.TubeGeometry(spine, 18, 0.020, 8, false), mats.steel)));
+      addTuftedBack(group, 0.50, 0.56, 0.10, 0.046, 0, 0.86, -0.245, -0.12, 0.018, 0.05, 0.055, 0.022, mats, 3.8);
+      [-1, 1].forEach(side => {
+        const armCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(side * 0.14, 0.435, 0.01), new THREE.Vector3(side * 0.31, 0.465, 0.01), new THREE.Vector3(side * 0.315, 0.70, 0.02)]);
+        group.add(enableShadows(new THREE.Mesh(new THREE.TubeGeometry(armCurve, 14, 0.016, 8, false), mats.steel)));
+        const pad = enableShadows(new THREE.Mesh(createSculptedBox(0.072, 0.034, 0.30, 0.014, { crownY: 0.004, uvScale: 4.0 }), mats.dark)); pad.position.set(side * 0.315, 0.715, 0.03); group.add(pad);
+      });
+      group.add(createContactShadow(0.98, 0.98, 0, -0.02)); group.scale.setScalar(1.12); return group;
+    }
+
+    const LEG_H = 0.43, APRON_H = 0.042, SEAT_H = 0.086;
+    const apron = createBeveledPlinth(0.45, 0.43, APRON_H, 0.04, mats.wood); apron.position.y = LEG_H - 0.004; group.add(apron);
+    [[-0.175, 0.165, 0.055, -0.055], [0.175, 0.165, 0.055, 0.055], [-0.175, -0.165, -0.055, -0.055], [0.175, -0.165, -0.055, 0.055]].forEach(([x, z, rx, rz]) => {
+      const l = createTurnedLeg(LEG_H, mats.wood, mats.brass, mats.felt, 0.82); l.position.set(x, 0, z); l.rotation.set(rx, 0, rz); group.add(l);
+    });
+    addPipedSeat(group, 0.48, SEAT_H, 0.46, 0.036, 0, LEG_H + APRON_H + SEAT_H * 0.5 - 0.008, 0.01, 0.015, mats.light, mats.piping, 4.0);
+    [-1, 1].forEach(side => {
+      const postCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(side * 0.185, LEG_H + 0.015, -0.185), new THREE.Vector3(side * 0.185, 0.54, -0.215), new THREE.Vector3(side * 0.178, 0.74, -0.248), new THREE.Vector3(side * 0.172, 0.90, -0.272)]);
+      group.add(enableShadows(new THREE.Mesh(new THREE.TubeGeometry(postCurve, 16, 0.0155, 10, false), mats.wood)));
+    });
+    if (shape === "stool") {
+      const railShape = new THREE.Shape(); railShape.moveTo(-0.215, 0.032); railShape.quadraticCurveTo(0, -0.022, 0.215, 0.032); railShape.lineTo(0.205, 0.058); railShape.quadraticCurveTo(0, 0.005, -0.205, 0.058); railShape.closePath();
+      const railGeo = new THREE.ExtrudeGeometry(railShape, { depth: 0.095, bevelEnabled: true, bevelThickness: 0.009, bevelSize: 0.009, bevelSegments: 4, curveSegments: 14 });
+      railGeo.rotateX(Math.PI / 2); railGeo.center();
+      const crest = enableShadows(new THREE.Mesh(railGeo, mats.wood)); crest.position.set(0, 0.855, -0.265); crest.rotation.x = -0.15; group.add(crest);
+      const midRail = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.18, 0.675, -0.238), new THREE.Vector3(0, 0.675, -0.254), new THREE.Vector3(0.18, 0.675, -0.238)]);
+      group.add(enableShadows(new THREE.Mesh(new THREE.TubeGeometry(midRail, 12, 0.011, 8, false), mats.wood)));
+    } else {
+      addTuftedBack(group, 0.45, 0.34, 0.088, 0.036, 0, 0.755, -0.228, -0.15, 0.015, 0.015, 0.048, 0.018, mats, 4.0);
+    }
+    group.add(createContactShadow(0.86, 0.86, 0, -0.02)); group.scale.setScalar(1.24); return group;
+  }
+
+  function createCarpet(cat, mats) {
+    const group = new THREE.Group(), ratio = 0.74 + ((state.area - cat.minArea) / Math.max(1, cat.maxArea - cat.minArea)) * 0.38, w = 2.38 * ratio, d = 1.62 * ratio, h = 0.032;
+    const base = enableShadows(new THREE.Mesh(createSculptedBox(w, h, d, 0.014, { crownY: 0.002, uvScale: 4.5 }), mats.carpetDark)); base.position.set(0, h * 0.5 + 0.004, 0); group.add(base);
+    const mid = enableShadows(new THREE.Mesh(createSculptedBox(w - 0.18, 0.010, d - 0.18, 0.010, { uvScale: 4.5 }), mats.carpetLight)); mid.position.set(0, h + 0.005, 0); group.add(mid);
+    const field = enableShadows(new THREE.Mesh(createSculptedBox(w - 0.42, 0.010, d - 0.42, 0.008, { crownY: 0.002, uvScale: 4.5 }), mats.carpetMain)); field.position.set(0, h + 0.010, 0); group.add(field);
+    const serge = createFittedBoxPiping(w, d, 0.014, 0.006, 0.0068, mats.piping); serge.position.set(0, h * 0.5 + 0.006, 0); group.add(serge);
+    const fringeMat = new THREE.MeshStandardMaterial({ color: 0xEAE4D8, roughness: 0.94 });
+    for (let i = 0; i < 20; i++) {
+      const z = -d * 0.5 + 0.06 + (i / 19) * (d - 0.12), len = 0.075 + (fastHash(i, 9) - 0.5) * 0.018, yaw = (fastHash(i, 31) - 0.5) * 0.14;
+      [-1, 1].forEach(side => { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.006, len, 6), fringeMat); t.rotation.z = Math.PI / 2; t.rotation.y = yaw; t.position.set(side * (w * 0.5 + len * 0.45), 0.006, z); group.add(t); });
+    }
+    group.add(createContactShadow(w + 0.36, d + 0.36, 0, 0)); return group;
+  }
+
+  function disposeObjectTree(root) {
+    const sharedTex = new Set([fabricMaps?.map, fabricMaps?.bumpMap, fabricMaps?.roughnessMap, velvetMaps?.map, velvetMaps?.bumpMap, leatherMaps?.map, leatherMaps?.bumpMap, leatherMaps?.roughnessMap, woodMaps?.map, woodMaps?.bumpMap, woodMaps?.roughnessMap, quiltMaps?.map, quiltMaps?.bumpMap, quiltMaps?.roughnessMap, knitMaps?.map, knitMaps?.bumpMap, carpetMaps?.map, carpetMaps?.bumpMap, contactShadowTex]);
+    root.traverse(obj => {
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) (Array.isArray(obj.material) ? obj.material : [obj.material]).forEach(mat => { ["map", "bumpMap", "roughnessMap", "normalMap"].forEach(k => { if (mat[k] && !sharedTex.has(mat[k])) mat[k].dispose(); }); mat.dispose(); });
+    });
+  }
+
+  function build3DModel() {
+    if (!threeOk || !THREE) { if (threeFailed) renderFallbackSvg(); return; }
+    while (modelGroup.children.length) { const ch = modelGroup.children[0]; disposeObjectTree(ch); modelGroup.remove(ch); }
+    const mats = createSharedMaterials(), cat = getCat(), variant = cat.mode === "variants" ? (cat.variants[state.variantIdx] || cat.variants[0]) : null, shape = variant ? variant.shape : "carpet";
+    modelGroup.scale.setScalar(1);
+    if (shape === "sofa2" || shape === "sofa3" || shape === "corner" || shape === "ushape") modelGroup.add(createSofa(shape, mats));
+    else if (shape === "armchair" || shape === "armchair_wide" || shape === "pouf") modelGroup.add(createArmchair(shape, mats));
+    else if (shape.startsWith("m")) modelGroup.add(createMattress(shape, mats, state.doubleSide));
+    else if (shape === "stool" || shape === "dining_chair" || shape === "office_chair") modelGroup.add(createChair(shape, mats));
+    else modelGroup.add(createCarpet(cat, mats));
+  }
+
+  function schedule3DRebuild() { if (!rebuildRaf) rebuildRaf = requestAnimationFrame(() => { rebuildRaf = null; build3DModel(); }); }
+
+  function renderFallbackSvg() {
+    const fb = $("stageFallback"); fb.style.display = "flex";
+    fb.innerHTML = `<div style="text-align:center; color:var(--ink-secondary);"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:.5; margin-bottom:8px;"><path d="M4 11V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 11a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v3h10v-3a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v5H2z"/><path d="M5 16v3M19 16v3"/></svg><div style="font-size:20px; font-weight:800; color:var(--ink);">${esc(getCat().name)}</div><div style="font-size:13px; margin-top:4px;">Интерактивный расчёт стоимости</div></div>`;
+  }
+
+  function resize3D() {
+    if (!threeOk) return;
+    const card = $("stageCard"); if (card.clientWidth < 10 || card.clientHeight < 10) return;
+    camera.aspect = card.clientWidth / card.clientHeight; camera.updateProjectionMatrix(); renderer.setSize(card.clientWidth, card.clientHeight, false);
+  }
+
+  async function loadThreeBundle() {
+    try {
+      const [t, re, rb] = await Promise.all([import("three"), import("three/addons/environments/RoomEnvironment.js"), import("three/addons/geometries/RoundedBoxGeometry.js")]);
+      return { THREE: t, RoomEnvironment: re.RoomEnvironment, RoundedBoxGeometry: rb.RoundedBoxGeometry };
+    } catch (e1) {
+      const [t, re, rb] = await Promise.all([import("https://esm.sh/three@0.160.0"), import("https://esm.sh/three@0.160.0/examples/jsm/environments/RoomEnvironment.js"), import("https://esm.sh/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js")]);
+      return { THREE: t, RoomEnvironment: re.RoomEnvironment, RoundedBoxGeometry: rb.RoundedBoxGeometry };
+    }
+  }
+
+  async function init3D() {
+    try {
+      const bundle = await Promise.race([loadThreeBundle(), new Promise((_, rej) => setTimeout(() => rej(new Error("3d_timeout")), 12000))]);
+      THREE = bundle.THREE; RoomEnvironment = bundle.RoomEnvironment; RoundedBoxGeometry = bundle.RoundedBoxGeometry;
+      const card = $("stageCard"); scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(32, card.clientWidth / card.clientHeight, 0.1, 100); camera.position.set(0, 1.52, 4.55); camera.lookAt(0, 0.42, 0);
+      renderer = new THREE.WebGLRenderer({ canvas: $("threeCanvas"), alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.75 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const pmrem = new THREE.PMREMGenerator(renderer), roomEnv = new RoomEnvironment(renderer);
+      scene.environment = pmrem.fromScene(roomEnv, 0.04).texture; roomEnv.dispose(); pmrem.dispose();
+      scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xC6D4E8, 0.60));
+      const key = new THREE.DirectionalLight(0xFFFBF4, 1.32), shadowRes = window.innerWidth < 768 ? 1024 : 2048;
+      key.position.set(4.0, 6.4, 4.5); key.castShadow = true; key.shadow.mapSize.set(shadowRes, shadowRes);
+      key.shadow.camera.left = -3.4; key.shadow.camera.right = 3.4; key.shadow.camera.top = 3.4; key.shadow.camera.bottom = -3.4;
+      key.shadow.camera.near = 1.0; key.shadow.camera.far = 16.0; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; key.shadow.radius = 3.5; scene.add(key);
+      const rim = new THREE.DirectionalLight(0xD4E6FF, 0.68); rim.position.set(-4.6, 3.4, -3.9); scene.add(rim);
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.ShadowMaterial({ opacity: 0.11 }));
+      floor.rotation.x = -Math.PI / 2; floor.position.y = 0.0002; floor.receiveShadow = true; scene.add(floor);
+
+      fabricMaps = makeFabricTextures(); velvetMaps = makeVelvetTextures(); leatherMaps = makeLeatherTextures();
+      woodMaps = makeLightWoodTextures(); quiltMaps = makeQuiltTextures(); knitMaps = makeKnitTextures();
+      carpetMaps = makeCarpetTextures(); contactShadowTex = makeContactShadowTex();
+      modelGroup = new THREE.Group(); scene.add(modelGroup); threeOk = true; resize3D(); build3DModel(); $("stageFallback").style.display = "none";
+
+      card.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || e.target.closest(".cat-dock") || e.target.closest(".swatch-strip")) return; dragging3D = true; lastX = e.clientX; lastY = e.clientY; $("dragHint").classList.add("hidden"); });
+      window.addEventListener("pointermove", (e) => { if (!dragging3D) return; targetRotY += (e.clientX - lastX) * 0.011; targetRotX = Math.max(0.02, Math.min(0.62, targetRotX + (e.clientY - lastY) * 0.006)); lastX = e.clientX; lastY = e.clientY; });
+      const stopDrag = () => { dragging3D = false; }; window.addEventListener("pointerup", stopDrag); window.addEventListener("pointercancel", stopDrag); window.addEventListener("blur", stopDrag);
+      $("resetCamBtn").addEventListener("click", () => { targetRotY = -0.40; targetRotX = 0.23; });
+      if (typeof IntersectionObserver !== "undefined") new IntersectionObserver((ents) => { stageVisible = ents[0].isIntersecting; }, { threshold: 0.02 }).observe(card);
+      if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize3D).observe(card); else window.addEventListener("resize", resize3D);
+      (function loop() {
+        requestAnimationFrame(loop);
+        if (!stageVisible || document.hidden || state.view !== "catalog" || document.body.classList.contains("owner-mode")) return;
+        if (!dragging3D) targetRotY += 0.0014;
+        curRotY += (targetRotY - curRotY) * 0.09; curRotX += (targetRotX - curRotX) * 0.09;
+        modelGroup.rotation.y = curRotY; modelGroup.rotation.x = curRotX - 0.16; renderer.render(scene, camera);
+      })();
+    } catch (e) { console.error("3D init fallback:", e); threeFailed = true; renderFallbackSvg(); }
+  }
+
+  function calcCurrent() {
+    const cat = getCat(); let basePrice = 0, baseTime = 0, specLabel = "";
+    if (cat.mode === "variants") {
+      const v = cat.variants[state.variantIdx] || cat.variants[0]; basePrice = Number(v.price) || 0; baseTime = Number(v.time) || 30; specLabel = v.label;
+      if (cat.supportsDoubleSide && state.doubleSide) { basePrice += Number(appConfig.mattressDoubleSideAdd) || 0; baseTime += Number(appConfig.mattressDoubleSideTime) || 0; specLabel += " • 2 стороны"; }
+    } else {
+      basePrice = Math.max(Number(cat.minCarpetPrice) || 0, state.area * (Number(cat.pricePerSqm) || 0));
+      baseTime = (Number(cat.baseTime) || 20) + state.area * (Number(cat.timePerSqm) || 4); specLabel = `${state.area} м²`;
+    }
+    const mat = getActiveMaterialSpec(), matMult = appConfig.features.showMaterials ? (Number(mat.mult) || 1) : 1, dirtMult = state.heavyDirt ? (1 + (Number(appConfig.heavyDirtPercent) || 0) / 100) : 1;
+    let unitPrice = Math.round((basePrice * matMult * dirtMult) / 50) * 50, unitTime = baseTime + (state.heavyDirt ? 15 : 0);
+    appConfig.addons.forEach(a => { if (a.enabled && state.addons.has(a.id)) { unitPrice += Number(a.price) || 0; unitTime += Number(a.time) || 0; } });
+    return { unitPrice, totalPrice: unitPrice * state.qty, unitTime, totalTime: unitTime * state.qty, specLabel };
+  }
+
+  function animatePrice(target) {
+    if (state.priceRaf) cancelAnimationFrame(state.priceRaf);
+    if (state.displayedPrice === 0) { state.displayedPrice = target; const t = `${target.toLocaleString("ru-RU")} ₽`; $("panelPrice").textContent = t; $("mobDockPrice").textContent = t; return; }
+    const from = state.displayedPrice, diff = target - from, start = performance.now();
+    (function tick(now) {
+      const k = Math.min(1, (now - start) / 190), v = k === 1 ? target : Math.round((from + diff * (1 - Math.pow(1 - k, 3))) / 10) * 10;
+      state.displayedPrice = v; const text = `${v.toLocaleString("ru-RU")} ₽`; $("panelPrice").textContent = text; $("mobDockPrice").textContent = text;
+      if (k < 1) state.priceRaf = requestAnimationFrame(tick);
+    })(start);
+  }
+
+  function hexToRgba(hex, a) { const clean = safeHex(hex).replace("#", ""), n = parseInt(clean, 16); return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`; }
+
+  function applyBrandTheme() {
+    const accent = safeHex(appConfig.brand.accent, "#2F6BFF");
+    document.documentElement.style.setProperty("--accent", accent); document.documentElement.style.setProperty("--accent-soft", hexToRgba(accent, 0.11));
+    document.title = `${appConfig.brand.name} — онлайн-расчёт химчистки`;
+    $("brandWordmark").textContent = appConfig.brand.name; $("brandCityPill").textContent = appConfig.brand.city;
+    if ($("admBrandTitle")) $("admBrandTitle").textContent = appConfig.brand.name;
+    if (isSafeLogoUrl(appConfig.brand.logoDataUrl)) { $("brandLogoImg").src = appConfig.brand.logoDataUrl; $("brandLogoImg").style.display = "block"; $("brandWordmark").style.display = "none"; }
+    else { $("brandLogoImg").style.display = "none"; $("brandWordmark").style.display = "inline"; }
+    $("heroTitle").textContent = appConfig.hero.title; $("heroSub").textContent = appConfig.hero.subtitle;
+    $("fAddress").placeholder = `${appConfig.brand.city}, улица, дом, квартира`; $("baTripLabel").textContent = appConfig.brand.tripNote; $("cartTripText").textContent = appConfig.brand.tripNote;
+    if ($("baTripBig")) { const tn = String(appConfig.brand.tripNote || ""), mPrice = tn.match(/(\d[\d\s]{1,5})\s*(?:₽|р)/i); $("baTripBig").textContent = /бесплат/i.test(tn) || !mPrice ? "0 ₽" : `${mPrice[1].trim()} ₽`; }
+    $("beforeAfterSec").style.display = appConfig.features.showBeforeAfter ? "block" : "none"; $("navLinkBA").style.display = appConfig.features.showBeforeAfter ? "inline" : "none";
+    $("howSec").style.display = appConfig.features.showHowItWorks ? "block" : "none"; $("navLinkHow").style.display = appConfig.features.showHowItWorks ? "inline" : "none";
+    $("howStepsGrid").innerHTML = appConfig.howSteps.map(s => `<div class="step-card"><span class="step-idx">${esc(s.num)}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("");
+    const links = [], tgClean = String(appConfig.brand.telegram || "").replace(/[^a-zA-Z0-9_]/g, "");
+    if (appConfig.brand.phone) links.push(`<a class="contact-item" href="tel:${esc(appConfig.brand.phone.replace(/[^+\d]/g,""))}"><span>Позвонить</span><span style="color:var(--ink-secondary);">${esc(appConfig.brand.phone)}</span></a>`);
+    if (tgClean) links.push(`<a class="contact-item" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tgClean)}"><span>Написать в Telegram</span><span style="color:var(--accent);">@${esc(tgClean)}</span></a>`);
+    if (appConfig.brand.whatsapp) links.push(`<a class="contact-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(appConfig.brand.whatsapp.replace(/\D/g,""))}"><span>Написать в WhatsApp</span><span style="color:var(--success);">Открыть чат</span></a>`);
+    $("cmTitle").textContent = `Связаться — ${appConfig.brand.name}`; $("cmLinks").innerHTML = links.join("") || `<p style="font-size:13px; color:var(--ink-muted);">Контакты не указаны.</p>`;
+    $("footerCopy").textContent = `© ${new Date().getFullYear()} ${appConfig.brand.name}${appConfig.brand.city ? " • " + appConfig.brand.city : ""}${appConfig.legal && appConfig.legal.operator ? " • " + appConfig.legal.operator : ""}`;
+  }
+
+  function renderConfigurator() {
+    const cat = getCat(), res = calcCurrent();
+    $("catDock").innerHTML = appConfig.categories.map(c => `<button type="button" class="cat-pill ${c.id === state.catId ? "active" : ""}" data-cat="${esc(c.id)}">${esc(c.name)}</button>`).join("");
+    $("catDock").querySelectorAll(".cat-pill").forEach(btn => btn.addEventListener("click", () => {
+      if (state.catId === btn.dataset.cat) return;
+      state.catId = btn.dataset.cat; const nc = getCat();
+      state.variantIdx = (nc.id === "sofa" || nc.id === "chair") ? 1 : 0; state.area = nc.defaultArea || 6; state.doubleSide = false; state.qty = 1;
+      renderConfigurator(); build3DModel();
+    }));
+    $("swatchStrip").innerHTML = appConfig.swatches.map((s, idx) => `<button type="button" class="swatch-btn ${idx === state.swatchIdx ? "active" : ""}" style="background:${safeHex(s.hex, "#8F99A6")}" data-sw="${idx}" aria-label="${esc(s.name)}"></button>`).join("");
+    $("swatchStrip").querySelectorAll(".swatch-btn").forEach(btn => btn.addEventListener("click", () => { state.swatchIdx = Number(btn.dataset.sw); renderConfigurator(); build3DModel(); }));
+    $("panelTitle").textContent = cat.name; $("panelSub").textContent = `${cat.name} • ${res.specLabel}`; $("hudSpec").textContent = `${cat.name} • ${res.specLabel}`;
+    const timeStr = formatMins(res.totalTime); $("hudTime").textContent = timeStr; $("panelTimeRight").textContent = timeStr; $("mobDockTime").textContent = timeStr;
+
+    if (cat.mode === "variants") {
+      $("variantsBlock").style.display = "block"; $("areaBlock").style.display = "none";
+      const ctrl = $("variantsControl"); ctrl.className = "seg-control" + (cat.variants.length >= 4 ? " wrap-2" : "");
+      ctrl.innerHTML = cat.variants.map((v, i) => `<button type="button" class="seg-btn ${i === state.variantIdx ? "active" : ""}" data-vi="${i}">${esc(v.label)}<span class="seg-sub">${Number(v.price).toLocaleString("ru-RU")} ₽</span></button>`).join("");
+      ctrl.querySelectorAll(".seg-btn").forEach(btn => btn.addEventListener("click", () => { state.variantIdx = Number(btn.dataset.vi); renderConfigurator(); build3DModel(); }));
+    } else {
+      $("variantsBlock").style.display = "none"; $("areaBlock").style.display = "block";
+      $("areaSlider").min = cat.minArea; $("areaSlider").max = cat.maxArea; $("areaSlider").value = state.area;
+      $("areaVal").textContent = `${state.area} м²`; $("areaMinLabel").textContent = `${cat.minArea} м²`; $("areaMaxLabel").textContent = `${cat.maxArea} м²`;
+    }
+
+    const showMat = appConfig.features.showMaterials && cat.id !== "carpet"; $("materialBlock").style.display = showMat ? "block" : "none";
+    if (showMat) {
+      const mSpec = getActiveMaterialSpec(), pct = Math.round((mSpec.mult - 1) * 100);
+      $("matHint").textContent = pct > 0 ? `+${pct}% за деликатный уход` : "Базовая цена";
+      $("materialControl").innerHTML = appConfig.materials.map(m => `<button type="button" class="seg-btn ${m.id === state.materialId ? "active" : ""}" data-mat="${esc(m.id)}">${esc(m.name)}</button>`).join("");
+      $("materialControl").querySelectorAll(".seg-btn").forEach(btn => btn.addEventListener("click", () => { state.materialId = btn.dataset.mat; renderConfigurator(); build3DModel(); }));
+    }
+
+    $("doubleSideRow").style.display = cat.supportsDoubleSide ? "flex" : "none";
+    $("doubleSideHint").textContent = `+${Number(appConfig.mattressDoubleSideAdd).toLocaleString("ru-RU")} ₽ • +${appConfig.mattressDoubleSideTime} мин`;
+    $("doubleSideSwitch").classList.toggle("on", state.doubleSide);
+    $("heavyDirtHint").textContent = `Сложные пятна, следы животных (+${appConfig.heavyDirtPercent}%)`; $("heavyDirtSwitch").classList.toggle("on", state.heavyDirt);
+
+    const activeAddons = appConfig.addons.filter(a => a.enabled); $("addonsSection").style.display = activeAddons.length ? "block" : "none";
+    const chosenCount = activeAddons.filter(a => state.addons.has(a.id)).length; $("addonsCountTag").textContent = chosenCount ? `(${chosenCount})` : "";
+    $("addonsDrawer").classList.toggle("open", state.addonsOpen); $("addonsChevron").style.transform = state.addonsOpen ? "rotate(180deg)" : "rotate(0deg)";
+    $("addonsDrawer").innerHTML = activeAddons.map(a => `<div class="addon-chip ${state.addons.has(a.id) ? "active" : ""}" data-ad="${esc(a.id)}"><span style="font-weight:500;">${esc(a.name)}</span><strong style="white-space:nowrap; color:${state.addons.has(a.id) ? "var(--accent)" : "var(--ink-secondary)"};">+${Number(a.price).toLocaleString("ru-RU")} ₽</strong></div>`).join("");
+    $("addonsDrawer").querySelectorAll(".addon-chip").forEach(row => row.addEventListener("click", () => { const id = row.dataset.ad; state.addons.has(id) ? state.addons.delete(id) : state.addons.add(id); renderConfigurator(); }));
+
+    $("qtyValue").textContent = state.qty; $("qtyMinus").disabled = state.qty <= 1;
+    $("comboPromoHint").textContent = appConfig.features.comboDiscountEnabled ? `Скидка ${appConfig.features.comboPercent}% при заказе от ${appConfig.features.comboMinItems} позиций` : "";
+    animatePrice(res.totalPrice);
+  }
+
+  $("areaSlider").addEventListener("input", (e) => { const cat = getCat(); state.area = Math.max(cat.minArea, Math.min(cat.maxArea, Number(e.target.value) || cat.defaultArea)); renderConfigurator(); schedule3DRebuild(); });
+  $("doubleSideRow").addEventListener("click", () => { state.doubleSide = !state.doubleSide; renderConfigurator(); build3DModel(); });
+  $("heavyDirtRow").addEventListener("click", () => { state.heavyDirt = !state.heavyDirt; renderConfigurator(); });
+  $("addonsToggleBtn").addEventListener("click", () => { state.addonsOpen = !state.addonsOpen; renderConfigurator(); });
+  $("qtyMinus").addEventListener("click", () => { if (state.qty > 1) { state.qty--; renderConfigurator(); } });
+  $("qtyPlus").addEventListener("click", () => { if (state.qty < 15) { state.qty++; renderConfigurator(); } });
+
+  function getCartMetrics() {
+    const count = state.cart.reduce((s, x) => s + x.qty, 0), subtotal = state.cart.reduce((s, x) => s + x.unitPrice * x.qty, 0), totalTime = state.cart.reduce((s, x) => s + x.unitTime * x.qty, 0);
+    const discount = (appConfig.features.comboDiscountEnabled && count >= appConfig.features.comboMinItems) ? Math.round((subtotal * (appConfig.features.comboPercent / 100)) / 50) * 50 : 0;
+    return { count, subtotal, discount, total: subtotal - discount, totalTime };
+  }
+
+  function updateCartBadge(bump = false) {
+    const { count } = getCartMetrics(), el = $("cartCount"); el.textContent = count; el.classList.toggle("empty", count === 0);
+    $("quickGoCartBtn").style.display = count > 0 ? "inline-flex" : "none"; $("quickGoCartBtn").textContent = `Перейти к заказу (${count})`;
+    if (bump) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); setTimeout(() => el.classList.remove("bump"), 250); }
+  }
+
+  function addCurrentToCart() {
+    const cat = getCat(), res = calcCurrent(), matName = (appConfig.features.showMaterials && cat.id !== "carpet") ? getActiveMaterialSpec().name : "";
+    const addonsList = appConfig.addons.filter(a => a.enabled && state.addons.has(a.id)).map(a => a.name), metaParts = [matName, state.heavyDirt ? "Сильные загрязнения" : "", ...addonsList].filter(Boolean);
+    const key = [cat.id, res.specLabel, matName, state.heavyDirt, addonsList.join(",")].join("|"), found = state.cart.find(c => c.key === key);
+    if (found) found.qty = Math.min(30, found.qty + state.qty);
+    else state.cart.push({ key, title: `${cat.name} • ${res.specLabel}`, meta: metaParts.join(" • ") || "Стандартная чистка", unitPrice: res.unitPrice, unitTime: res.unitTime, qty: state.qty });
+    state.qty = 1; renderConfigurator(); updateCartBadge(true); showToast(`${cat.name} добавлен в заказ`, "Оформить", () => navigateTo("cart"));
+  }
+
+  $("addToCartBtn").addEventListener("click", addCurrentToCart); $("mobAddBtn").addEventListener("click", addCurrentToCart);
+  $("quickGoCartBtn").addEventListener("click", () => navigateTo("cart"));
+  $("headerCartBtn").addEventListener("click", () => { if (!state.cart.length && state.view === "catalog") addCurrentToCart(); navigateTo("cart"); });
+
+  function navigateTo(view) {
+    state.view = view; $("toast").classList.remove("show"); document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    const id = ({ catalog: "viewCatalog", cart: "viewCart", checkout: "viewCheckout", success: "viewSuccess" })[view]; if (id) $(id).classList.add("active");
+    $("mobileDock").style.display = view === "catalog" ? "" : "none";
+    if (view === "cart") renderCart(); if (view === "checkout") renderCheckout();
+    if (view === "catalog") setTimeout(() => { resize3D(); drawBeforeAfter(); }, 40);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  window.navigateTo = navigateTo;
+
+  function renderCart() {
+    const box = $("cartItemsContainer"), sumBox = $("cartSummaryBox");
+    if (!state.cart.length) {
+      sumBox.style.display = "none";
+      box.innerHTML = `<div style="text-align:center; padding:24px 8px;"><div style="font-size:17px; font-weight:700; margin-bottom:6px;">Заказ пока пуст</div><div style="font-size:13.5px; color:var(--ink-secondary); margin-bottom:18px;">Выберите мебель в 3D-калькуляторе</div><button type="button" class="btn btn-dark" onclick="navigateTo('catalog')">Выбрать мебель</button></div>`;
+      return;
+    }
+    sumBox.style.display = "block";
+    box.innerHTML = state.cart.map((c, i) => `<div class="cart-row"><div><div style="font-size:15.5px; font-weight:700;">${esc(c.title)}</div><div style="font-size:13px; color:var(--ink-secondary); margin-top:3px;">${esc(c.meta)}</div></div><div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0;"><strong style="font-size:16px; font-variant-numeric:tabular-nums;">${(c.unitPrice * c.qty).toLocaleString("ru-RU")} ₽</strong><div class="stepper" style="padding:3px;"><button type="button" class="step-btn" style="width:24px; height:24px; font-size:14px;" data-ci="${i}" data-d="-1">−</button><span class="step-num" style="font-size:13px;">${c.qty}</span><button type="button" class="step-btn" style="width:24px; height:24px; font-size:14px;" data-ci="${i}" data-d="1">+</button></div></div></div>`).join("");
+    box.querySelectorAll("[data-ci]").forEach(btn => btn.addEventListener("click", () => { const i = Number(btn.dataset.ci), d = Number(btn.dataset.d); state.cart[i].qty = Math.min(30, state.cart[i].qty + d); if (state.cart[i].qty <= 0) state.cart.splice(i, 1); updateCartBadge(); renderCart(); }));
+    const m = getCartMetrics(); $("cartTotalTime").textContent = formatMins(m.totalTime);
+    $("cartDiscountRow").style.display = m.discount > 0 ? "flex" : "none"; $("cartDiscountLabel").textContent = `Скидка за комплекс (−${appConfig.features.comboPercent}%)`;
+    $("cartDiscountVal").textContent = `−${m.discount.toLocaleString("ru-RU")} ₽`; $("cartTotalPrice").textContent = `${m.total.toLocaleString("ru-RU")} ₽`;
+    const minOrd = Number(appConfig.features.minOrder) || 0;
+    if (minOrd > 0 && m.total < minOrd) { $("minOrderWarning").style.display = "block"; $("minOrderWarning").textContent = `Минимальная сумма выезда — ${minOrd.toLocaleString("ru-RU")} ₽. Можете добавить ещё позицию или оформить заявку по минимальному тарифу.`; }
+    else $("minOrderWarning").style.display = "none";
+  }
+
+  function renderCheckout() {
+    if (!state.cart.length) addCurrentToCart();
+    const m = getCartMetrics();
+    $("checkoutItems").innerHTML = state.cart.map(c => `<div class="sum-line"><span>${esc(c.title)}${c.qty > 1 ? ` ×${c.qty}` : ""}</span><strong>${(c.unitPrice * c.qty).toLocaleString("ru-RU")} ₽</strong></div>`).join("");
+    $("chkDiscRow").style.display = m.discount > 0 ? "flex" : "none"; $("chkDiscVal").textContent = `−${m.discount.toLocaleString("ru-RU")} ₽`;
+    $("chkTimeVal").textContent = formatMins(m.totalTime); $("chkTotalVal").textContent = `${m.total.toLocaleString("ru-RU")} ₽`;
+  }
+
+  $("goCheckoutBtn").addEventListener("click", () => navigateTo("checkout"));
+  document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => navigateTo(b.dataset.nav)));
+  $("brandHomeBtn").addEventListener("click", () => navigateTo("catalog"));
+  $("desktopNav").querySelectorAll("[data-scroll]").forEach(a => a.addEventListener("click", () => { if (state.view !== "catalog") navigateTo("catalog"); setTimeout(() => { const t = a.dataset.scroll; if (t === "top") window.scrollTo({ top: 0, behavior: "smooth" }); else $(t)?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); }));
+  $("openContactBtn").addEventListener("click", () => $("contactModal").classList.add("open")); $("closeContactBtn").addEventListener("click", () => $("contactModal").classList.remove("open"));
+  $("contactModal").addEventListener("click", (e) => { if (e.target === $("contactModal")) $("contactModal").classList.remove("open"); });
+
+  $("fPhone").addEventListener("input", (e) => {
+    e.target.classList.remove("error"); let d = e.target.value.replace(/\D/g, ""); if (!d || (d === "7" && e.inputType && e.inputType.startsWith("delete"))) { e.target.value = ""; return; }
+    if (d[0] === "8" || d[0] === "7") d = d.slice(1); d = d.slice(0, 10); if (!d) { e.target.value = ""; return; } let out = "+7";
+    if (d.length > 0) out += " (" + d.slice(0, 3); if (d.length >= 3) out += ")"; if (d.length > 3) out += " " + d.slice(3, 6);
+    if (d.length > 6) out += "-" + d.slice(6, 8); if (d.length > 8) out += "-" + d.slice(8, 10); e.target.value = out;
+  });
+
+  $("waySeg").querySelectorAll(".seg-btn").forEach(b => b.addEventListener("click", () => { state.contactWay = b.dataset.way; $("waySeg").querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b)); }));
+  $("timeChips").querySelectorAll(".q-pill").forEach(b => b.addEventListener("click", () => { $("fDate").value = b.dataset.v; $("timeChips").querySelectorAll(".q-pill").forEach(x => x.classList.toggle("active", x === b)); }));
+
+  function compressPhoto(file, maxSide = 960, quality = 0.76) {
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url); let w = img.width, h = img.height;
+        if (w > maxSide || h > maxSide) { const r = Math.min(maxSide / w, maxSide / h); w = Math.round(w * r); h = Math.round(h * r); }
+        const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").drawImage(img, 0, 0, w, h);
+        const dataUrl = c.toDataURL("image/jpeg", quality); c.toBlob(blob => resolve({ blob: blob || file, dataUrl }), "image/jpeg", quality);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve({ blob: file, dataUrl: "" }); }; img.src = url;
+    });
+  }
+
+  function clearAllPhotos() { state.photos.forEach(p => { if (p.url) URL.revokeObjectURL(p.url); }); state.photos = []; renderPhotos(); }
+  function renderPhotos() {
+    const g = $("photoGrid"); if (!state.photos.length) { g.style.display = "none"; g.innerHTML = ""; return; }
+    g.style.display = "grid"; g.innerHTML = state.photos.map((p, i) => `<div class="photo-thumb"><img src="${p.url}" alt="Фото"/><button type="button" class="photo-del" data-pi="${i}">×</button></div>`).join("");
+    g.querySelectorAll(".photo-del").forEach(b => b.addEventListener("click", () => { const i = Number(b.dataset.pi); URL.revokeObjectURL(state.photos[i].url); state.photos.splice(i, 1); renderPhotos(); }));
+  }
+
+  $("fPhoto").addEventListener("change", async (e) => {
+    for (const f of Array.from(e.target.files || [])) {
+      if (state.photos.length >= 3) break; if (!f.type.startsWith("image/") || f.size > 15 * 1024 * 1024) continue;
+      const { blob, dataUrl } = await compressPhoto(f); state.photos.push({ blob, dataUrl, url: URL.createObjectURL(blob) });
+    }
+    e.target.value = ""; renderPhotos();
+  });
+
+  // === ОТПРАВКА ЗАЯВКИ ===
+  const SEND_TIMEOUT_MS = 30000;
+  let pendingOrder = null;
+
+  function buildOrderMsg(o, html) {
+    const f = html ? esc : s => s, b1 = html ? "<b>" : "", b2 = html ? "</b>" : "", c1 = html ? "<code>" : "", c2 = html ? "</code>" : "";
+    const lines = o.items.map((it, i) => `${i + 1}. ${f(it.title)} (${f(it.meta)})${it.qty > 1 ? ` ×${it.qty}` : ""} — ${(it.unitPrice * it.qty).toLocaleString("ru-RU")} ₽`);
+    return [`${b1}Заявка ${f(o.id)} — ${f(appConfig.brand.name)}${b2}`, ``, ...lines,
+      o.discount ? `Скидка за комплекс: −${o.discount.toLocaleString("ru-RU")} ₽` : null,
+      `Итого ориентир: ${b1}${o.total.toLocaleString("ru-RU")} ₽${b2} (${formatMins(o.totalTime)})`, ``,
+      `Клиент: ${f(o.name)}`, `Телефон: ${c1}${f(o.phone)}${c2} (${f(o.way)})`,
+      `Адрес: ${f(o.address)}`, `Время: ${f(o.date)}`, o.photoCount ? `Фото: ${o.photoCount} шт.` : null].filter(x => x !== null).join("\n");
+  }
+
+  async function postToCloud(url, payload) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null, t = ctrl ? setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS) : null;
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), redirect: "follow", signal: ctrl ? ctrl.signal : undefined });
+      const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
+      if (!j || j.ok !== true) throw new Error((j && j.error) || "bad_response");
+      return j;
+    } finally { if (t) clearTimeout(t); }
+  }
+
+  async function sendDirectTelegram(tok, cid, caption, photos) {
+    const api = `https://api.telegram.org/bot${tok}`;
+    const r1 = await fetch(`${api}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: cid, text: caption, parse_mode: "HTML" }) }); if (!r1.ok) throw new Error("tg");
+    if (photos.length === 1) {
+      const fd = new FormData(); fd.append("chat_id", cid); fd.append("photo", photos[0].blob, "p1.jpg");
+      await fetch(`${api}/sendPhoto`, { method: "POST", body: fd });
+    } else if (photos.length >= 2) {
+      const fd = new FormData(); fd.append("chat_id", cid);
+      const media = photos.map((p, idx) => { fd.append(`p${idx}`, p.blob, `p${idx + 1}.jpg`); return { type: "photo", media: `attach://p${idx}` }; });
+      fd.append("media", JSON.stringify(media)); await fetch(`${api}/sendMediaGroup`, { method: "POST", body: fd });
+    }
+  }
+
+  function finishOrder(o, mode) {
+    try { localStorage.setItem(STORAGE_LAST_ORDER_KEY, String(Date.now())); } catch (e) {}
+    $("sucOrderId").textContent = o.id;
+    $("sucText").textContent = mode === "demo" ? "Демо-режим: ниже показано сообщение, которое мастер мгновенно получит в Telegram." : mode === "manual" ? "Мы открыли чат с мастером — отправьте сообщение, и вам ответят в ближайшее время." : "Мастер уже получил заявку. Скоро свяжемся, подтвердим цену и день выезда.";
+    $("sucSummaryCard").innerHTML = o.items.map(it => `<div class="sum-line"><span>${esc(it.title)}</span><strong>${it.qty} шт.</strong></div>`).join("") + `<div class="sum-line total"><span>Предварительно</span><strong>${o.total.toLocaleString("ru-RU")} ₽</strong></div>`;
+    if (mode === "demo") { $("demoTgBox").style.display = "block"; $("demoTgTime").textContent = o.createdAt; $("demoTgBody").textContent = buildOrderMsg(o, false) + (o.photoCount ? `\n\n[+ ${o.photoCount} фото клиента]` : ""); }
+    else $("demoTgBox").style.display = "none";
+    state.cart = []; clearAllPhotos(); updateCartBadge(); pendingOrder = null; $("failModal").classList.remove("open"); navigateTo("success");
+  }
+
+  function openFailModal(o) {
+    const plain = buildOrderMsg(o, false), b = appConfig.brand, acts = [];
+    const wa = String(b.whatsapp || "").replace(/\D/g, ""), tg = String(b.telegram || "").replace(/[^a-zA-Z0-9_]/g, ""), ph = String(b.phone || "").replace(/[^+\d]/g, "");
+    if (wa) acts.push(`<a class="btn btn-dark btn-full" data-fail="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(plain)}">Отправить в WhatsApp</a>`);
+    if (tg) acts.push(`<a class="btn btn-dark btn-full" data-fail="tg" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tg)}?text=${encodeURIComponent(plain)}">Отправить в Telegram</a>`);
+    if (ph) acts.push(`<a class="btn btn-outline btn-full" data-fail="call" href="tel:${esc(ph)}">Позвонить ${esc(b.phone)}</a>`);
+    acts.push(`<button type="button" class="btn btn-outline btn-full" data-fail="copy">Скопировать текст заявки</button>`);
+    $("failActions").innerHTML = acts.join("");
+    $("failActions").querySelectorAll("[data-fail]").forEach(el => el.addEventListener("click", async () => {
+      const kind = el.dataset.fail;
+      if (kind === "tg" || kind === "copy") { try { await navigator.clipboard.writeText(plain); showToast("Текст заявки скопирован — вставьте его в чат"); } catch (e) { showToast("Не удалось скопировать автоматически"); } }
+      if (kind !== "copy") setTimeout(() => finishOrder(o, "manual"), 400);
+    }));
+    $("failModal").classList.add("open");
+  }
+
+  async function deliverOrder(o, photos) {
+    const ig = appConfig.integrations || {}, cloud = String(ig.cloudEndpoint || "").trim(), tok = ig.telegramBotToken, cid = ig.telegramChatId;
+    if (ig.demoMode === true) { await new Promise(r => setTimeout(r, 420)); return "demo"; }
+    if (cloud) {
+      await postToCloud(cloud, { v: 2, clientId: String(ig.clientId || "").trim(), hp: $("hpWebsite").value, site: (location.host || "local") + location.pathname, brand: appConfig.brand.name, order: o, photos: photos.map(p => p.dataUrl).filter(Boolean) });
+      return "sent";
+    }
+    if (tok && cid) { await sendDirectTelegram(tok, cid, buildOrderMsg(o, true), photos); return "sent"; }
+    throw new Error("not_configured");
+  }
+
+  async function submitPending() {
+    if (!pendingOrder) return;
+    const btn = $("submitOrderBtn"), rbtn = $("failRetryBtn"); btn.disabled = true; btn.textContent = "Отправляем..."; rbtn.disabled = true; rbtn.textContent = "Отправляем...";
+    try { const mode = await deliverOrder(pendingOrder, state.photos); finishOrder(pendingOrder, mode); }
+    catch (err) { console.warn("order send failed:", err); openFailModal(pendingOrder); }
+    finally { btn.disabled = false; btn.textContent = "Отправить заявку"; rbtn.disabled = false; rbtn.textContent = "Попробовать ещё раз"; }
+  }
+
+  $("fConsent").addEventListener("change", () => $("consentRow").classList.remove("error"));
+  $("failRetryBtn").addEventListener("click", submitPending);
+  $("failCloseBtn").addEventListener("click", () => $("failModal").classList.remove("open"));
+
+  $("submitOrderBtn").addEventListener("click", async () => {
+    if ($("hpWebsite").value.trim() !== "") return;
+    let lastTs = 0; try { lastTs = Number(localStorage.getItem(STORAGE_LAST_ORDER_KEY) || "0"); } catch (e) {}
+    const elapsed = Math.floor((Date.now() - lastTs) / 1000);
+    if (elapsed < 60 && lastTs > 0) { showToast(`Подождите ${60 - elapsed} сек. перед повторной отправкой`); return; }
+    const phone = $("fPhone").value.trim();
+    if (phone.replace(/\D/g, "").length < 11) { $("fPhone").classList.add("error"); $("fPhone").focus(); showToast("Введите номер телефона полностью"); return; }
+    if (!$("fConsent").checked) { $("consentRow").classList.add("error"); showToast("Отметьте согласие на обработку данных"); return; }
+    if (!state.cart.length) { showToast("Добавьте мебель в заказ"); navigateTo("catalog"); return; }
+
+    const m = getCartMetrics(), orderId = `${(appConfig.brand.name[0] || "З").toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    pendingOrder = {
+      id: orderId, createdAt: new Date().toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit" }), status: "new",
+      name: $("fName").value.trim().slice(0, 60) || "Не указано", phone: phone.slice(0, 22), way: state.contactWay,
+      address: $("fAddress").value.trim().slice(0, 160) || "Не указан", date: $("fDate").value.trim().slice(0, 80) || "По согласованию",
+      items: state.cart.map(c => ({ title: c.title, meta: c.meta, qty: c.qty, unitPrice: c.unitPrice })), discount: m.discount, total: m.total, totalTime: m.totalTime,
+      photoCount: state.photos.length, consentAt: new Date().toISOString()
+    };
+    if (!appConfig.security?.ownerDisabled) { const orders = loadOrders(); orders.unshift(pendingOrder); saveOrders(orders.slice(0, 100)); }
+    await submitPending();
+  });
+
+  $("backHomeAfterOrder").addEventListener("click", () => navigateTo("catalog"));
+
+  function policyHtml(kind) {
+    const b = appConfig.brand, lg = appConfig.legal || {}, op = esc(lg.operator || b.name), inn = lg.inn ? `, ИНН ${esc(lg.inn)}` : "";
+    const contacts = [lg.email ? `e-mail ${esc(lg.email)}` : "", b.phone ? `тел. ${esc(b.phone)}` : "", b.telegram ? `Telegram @${esc(String(b.telegram).replace(/[^a-zA-Z0-9_]/g, ""))}` : ""].filter(Boolean).join(", ") || "контакты на сайте";
+    if (kind === "consent") return `<p>Отправляя заявку, я свободно, своей волей и в своём интересе даю согласие ${op}${inn} (далее — Оператор) на обработку моих персональных данных: имя, номер телефона, адрес выезда, фотографии мебели.</p><h4>Цель</h4><p>Расчёт стоимости, связь со мной для согласования и выполнения заказа на химчистку.</p><h4>Действия с данными</h4><p>Сбор, запись, хранение, использование и удаление с использованием средств автоматизации. Данные не передаются третьим лицам для рекламы.</p><h4>Срок и отзыв</h4><p>Согласие действует 1 год или до отзыва. Отозвать его можно, написав Оператору: ${contacts}.</p>`;
+    return `<p>Настоящая политика описывает, как ${op}${inn} (далее — Оператор) обрабатывает персональные данные посетителей этого сайта в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p><h4>Какие данные собираются</h4><p>Имя, номер телефона, адрес выезда, желаемое время, фотографии мебели — только то, что вы сами указали в заявке. Сайт не использует рекламные счётчики.</p><h4>Зачем</h4><p>Чтобы рассчитать стоимость, связаться с вами и выполнить заказ. Основание — ваше согласие, которое вы даёте при отправке заявки.</p><h4>Хранение и защита</h4><p>Заявка передаётся по защищённому соединению (HTTPS) и доступна только Оператору. Данные хранятся не дольше, чем нужно для выполнения заказа, и не более 1 года.</p><h4>Ваши права</h4><p>Вы можете запросить сведения о своих данных, их исправление или удаление и отозвать согласие: ${contacts}.</p>`;
+  }
+  document.querySelectorAll("[data-open-policy]").forEach(b => b.addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation(); const kind = b.dataset.openPolicy;
+    $("policyTitle").textContent = kind === "consent" ? "Согласие на обработку персональных данных" : "Политика обработки персональных данных";
+    $("policyBody").innerHTML = policyHtml(kind); $("policyModal").classList.add("open");
+  }));
+  $("closePolicyBtn").addEventListener("click", () => $("policyModal").classList.remove("open"));
+  $("policyModal").addEventListener("click", (e) => { if (e.target === $("policyModal")) $("policyModal").classList.remove("open"); });
+
+  let baRatio = 0.5;
+  function drawBeforeAfter() {
+    const vp = $("baViewport"); if (!vp || vp.clientWidth < 10) return;
+    const canvas = $("baCanvas"), dpr = Math.min(window.devicePixelRatio || 1, 2), W = vp.clientWidth, H = vp.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr; const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
+    const drawBase = (dirty) => {
+      ctx.fillStyle = dirty ? "#B8B2A6" : "#DCE3EC"; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = dirty ? "rgba(70,60,48,0.12)" : "rgba(255,255,255,0.45)"; ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 6) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.strokeStyle = dirty ? "rgba(50,42,32,0.22)" : "rgba(100,116,139,0.22)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, H * 0.52); ctx.lineTo(W, H * 0.52); ctx.stroke();
+      if (dirty) { [[W*.28,H*.38,66,38,"rgba(108,68,36,.55)"],[W*.22,H*.68,52,26,"rgba(88,62,42,.45)"],[W*.44,H*.58,48,30,"rgba(120,82,44,.48)"],[W*.62,H*.36,54,34,"rgba(95,65,38,.44)"]].forEach(([x,y,rx,ry,col]) => { const g = ctx.createRadialGradient(x,y,4,x,y,rx); g.addColorStop(0,col); g.addColorStop(1,"rgba(108,68,36,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,-0.2,0,Math.PI*2); ctx.fill(); }); }
+      else { const sh = ctx.createLinearGradient(0,0,W,H); sh.addColorStop(0,"rgba(255,255,255,.26)"); sh.addColorStop(1,"rgba(47,107,255,.06)"); ctx.fillStyle = sh; ctx.fillRect(0,0,W,H); }
+    };
+    drawBase(false); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W * baRatio, H); ctx.clip(); drawBase(true); ctx.restore(); $("baHandle").style.left = `${baRatio * 100}%`;
+  }
+  let baDrag = false;
+  const updateBA = (e) => { const r = $("baViewport").getBoundingClientRect(); baRatio = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / r.width)); drawBeforeAfter(); };
+  $("baViewport").addEventListener("pointerdown", (e) => { baDrag = true; $("baViewport").setPointerCapture(e.pointerId); updateBA(e); });
+  $("baViewport").addEventListener("pointermove", (e) => { if (baDrag) updateBA(e); });
+  $("baViewport").addEventListener("pointerup", () => { baDrag = false; }); $("baViewport").addEventListener("pointercancel", () => { baDrag = false; });
+
+  /* owner stripped */
+
+  let toastT = null;
+  function showToast(msg, btnText = "", onBtn = null) {
+    $("toastMsg").textContent = msg; const b = $("toastBtn");
+    if (btnText && onBtn) { b.textContent = btnText; b.style.display = "inline-block"; b.onclick = () => { $("toast").classList.remove("show"); onBtn(); }; }
+    else b.style.display = "none";
+    $("toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("toast").classList.remove("show"), 3200);
+  }
+
+  applyBrandTheme(); renderConfigurator(); updateCartBadge(); drawBeforeAfter(); init3D(); window.addEventListener("resize", drawBeforeAfter);
+</script>
+</body>
+</html>
