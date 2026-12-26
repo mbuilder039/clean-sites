@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Онлайн-расчёт стоимости выездной химчистки мебели, матрасов и ковров. Заявка с фото за 1 минуту." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ВОРС — онлайн-расчёт химчистки мебели" />
+  <meta property="og:title" content="ВОРС — химчистка мебели (Москва): онлайн-расчёт" />
   <meta property="og:description" content="Онлайн-расчёт стоимости выездной химчистки мебели, матрасов и ковров. Заявка с фото за 1 минуту." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F7F8FA" />
   <meta name="referrer" content="no-referrer" />
-  <title>ВОРС — онлайн-расчёт химчистки мебели</title>
+  <title>ВОРС — химчистка мебели (Москва): онлайн-расчёт</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,98 +25,301 @@
   </script>
   <!--CONFIG_START--><script id="app-config-data" type="application/json">
 {
-  "brand": {
-    "name": "ВОРС",
-    "logoDataUrl": "",
-    "city": "Москва",
-    "tripNote": "Бесплатный выезд по городу",
-    "accent": "#2F6BFF",
-    "phone": "+7 (999) 123-45-67",
-    "telegram": "vors_clean",
-    "whatsapp": "79991234567"
-  },
-  "hero": {
-    "title": "Любимая мебель.\nСнова как новая.",
-    "subtitle": "Выберите мебель, укажите материал и сразу узнайте ориентировочную стоимость чистки. Без звонков и долгой переписки."
-  },
-  "features": {
-    "showMaterials": true,
-    "showBeforeAfter": true,
-    "showHowItWorks": true,
-    "minOrder": 2000,
-    "comboDiscountEnabled": true,
-    "comboMinItems": 3,
-    "comboPercent": 10
-  },
-  "howSteps": [
-    { "num": "01", "title": "Расчёт за 20 секунд", "desc": "Выбираете мебель, размер и материал — сразу видите предварительную цену и длительность работы." },
-    { "num": "02", "title": "Подтверждение в чате", "desc": "Прикрепляете 1–2 фото для оценки сложных пятен. Мастер подтверждает цену и время выезда." },
-    { "num": "03", "title": "Чистка и оплата по факту", "desc": "Привозим профессиональное оборудование и гипоаллергенную химию. Оплата только после приёмки." }
-  ],
-  "materials": [
-    { "id": "fabric", "name": "Ткань", "mult": 1.0, "roughness": 0.85, "metalness": 0.0, "sheen": 0.85, "clearcoat": 0.0, "bump": 0.018 },
-    { "id": "velvet", "name": "Велюр / Флок", "mult": 1.1, "roughness": 0.72, "metalness": 0.02, "sheen": 0.92, "clearcoat": 0.0, "bump": 0.010 },
-    { "id": "leather", "name": "Кожа", "mult": 1.25, "roughness": 0.36, "metalness": 0.04, "sheen": 0.0, "clearcoat": 0.34, "bump": 0.006 }
-  ],
-  "heavyDirtPercent": 25,
-  "mattressDoubleSideAdd": 900,
-  "mattressDoubleSideTime": 25,
-  "categories": [
-    {
-      "id": "sofa", "name": "Диван", "mode": "variants",
-      "variants": [
-        { "id": "sofa2", "label": "2 места", "price": 2600, "time": 45, "shape": "sofa2" },
-        { "id": "sofa3", "label": "3 места", "price": 3400, "time": 60, "shape": "sofa3" },
-        { "id": "corner", "label": "Угловой", "price": 4600, "time": 80, "shape": "corner" },
-        { "id": "ushape", "label": "П-образный", "price": 6200, "time": 110, "shape": "ushape" }
-      ]
-    },
-    {
-      "id": "armchair", "name": "Кресло", "mode": "variants",
-      "variants": [
-        { "id": "chair_std", "label": "Обычное", "price": 1300, "time": 30, "shape": "armchair" },
-        { "id": "chair_bed", "label": "Кресло-кровать", "price": 2100, "time": 45, "shape": "armchair_wide" },
-        { "id": "pouf", "label": "Пуф / Банкетка", "price": 800, "time": 20, "shape": "pouf" }
-      ]
-    },
-    {
-      "id": "mattress", "name": "Матрас", "mode": "variants", "supportsDoubleSide": true,
-      "variants": [
-        { "id": "m90", "label": "90×200", "price": 1900, "time": 35, "shape": "m1" },
-        { "id": "m140", "label": "140×200", "price": 2600, "time": 45, "shape": "m2" },
-        { "id": "m160", "label": "160×200", "price": 3200, "time": 55, "shape": "m3" },
-        { "id": "m180", "label": "180×200", "price": 3800, "time": 65, "shape": "m4" }
-      ]
-    },
-    {
-      "id": "chair", "name": "Стул", "mode": "variants",
-      "variants": [
-        { "id": "st_seat", "label": "Только сиденье", "price": 400, "time": 10, "shape": "stool" },
-        { "id": "st_back", "label": "Со спинкой", "price": 550, "time": 15, "shape": "dining_chair" },
-        { "id": "st_office", "label": "Офисный", "price": 750, "time": 20, "shape": "office_chair" }
-      ]
-    },
-    {
-      "id": "carpet", "name": "Ковёр", "mode": "area",
-      "minArea": 2, "maxArea": 20, "defaultArea": 6,
-      "pricePerSqm": 420, "minCarpetPrice": 1500, "baseTime": 25, "timePerSqm": 4
-    }
-  ],
-  "addons": [
-    { "id": "odor", "name": "Удаление запахов (энзимы)", "price": 750, "time": 15, "enabled": true },
-    { "id": "dry", "name": "Принудительная сушка феном", "price": 800, "time": 20, "enabled": true },
-    { "id": "sleep", "name": "Выдвижное спальное место", "price": 700, "time": 15, "enabled": true },
-    { "id": "pillows", "name": "Чистка декоративных подушек (до 4 шт.)", "price": 600, "time": 15, "enabled": true }
-  ],
-  "swatches": [
-    { "id": "stone", "name": "Серый камень", "hex": "#8F99A6" },
-    { "id": "sand", "name": "Тёплый песок", "hex": "#CFC4B4" },
-    { "id": "charcoal", "name": "Графит", "hex": "#434B57" },
-    { "id": "sage", "name": "Шалфей", "hex": "#7D938B" }
-  ],
-  "legal": { "operator": "", "inn": "", "email": "" },
-  "integrations": { "demoMode": true, "cloudEndpoint": "", "clientId": "", "botUsername": "", "telegramBotToken": "", "telegramChatId": "" },
-  "security": { "pinHash": "", "ownerDisabled": true }
+    "brand":  {
+                  "name":  "ВОРС",
+                  "logoDataUrl":  "",
+                  "city":  "Москва",
+                  "tripNote":  "Бесплатный выезд по городу",
+                  "accent":  "#2F6BFF",
+                  "phone":  "+7 (999) 123-45-67",
+                  "telegram":  "vors_clean",
+                  "vk":  "vors_clean",
+                  "whatsapp":  "79991234567"
+              },
+    "hero":  {
+                 "title":  "Любимая мебель.\nСнова как новая.",
+                 "subtitle":  "Выберите мебель, укажите материал и сразу узнайте ориентировочную стоимость чистки. Без звонков и долгой переписки."
+             },
+    "features":  {
+                     "showMaterials":  true,
+                     "showBeforeAfter":  true,
+                     "showHowItWorks":  true,
+                     "minOrder":  2000,
+                     "comboDiscountEnabled":  true,
+                     "comboMinItems":  3,
+                     "comboPercent":  10
+                 },
+    "howSteps":  [
+                     {
+                         "num":  "01",
+                         "title":  "Расчёт за 20 секунд",
+                         "desc":  "Выбираете мебель, размер и материал — сразу видите предварительную цену и длительность работы."
+                     },
+                     {
+                         "num":  "02",
+                         "title":  "Подтверждение в чате",
+                         "desc":  "Прикрепляете 1–2 фото для оценки сложных пятен. Мастер подтверждает цену и время выезда."
+                     },
+                     {
+                         "num":  "03",
+                         "title":  "Чистка и оплата по факту",
+                         "desc":  "Привозим профессиональное оборудование и гипоаллергенную химию. Оплата только после приёмки."
+                     }
+                 ],
+    "materials":  [
+                      {
+                          "id":  "fabric",
+                          "name":  "Ткань",
+                          "mult":  1.0,
+                          "roughness":  0.85,
+                          "metalness":  0.0,
+                          "sheen":  0.85,
+                          "clearcoat":  0.0,
+                          "bump":  0.018
+                      },
+                      {
+                          "id":  "velvet",
+                          "name":  "Велюр / Флок",
+                          "mult":  1.1,
+                          "roughness":  0.72,
+                          "metalness":  0.02,
+                          "sheen":  0.92,
+                          "clearcoat":  0.0,
+                          "bump":  0.010
+                      },
+                      {
+                          "id":  "leather",
+                          "name":  "Кожа",
+                          "mult":  1.25,
+                          "roughness":  0.36,
+                          "metalness":  0.04,
+                          "sheen":  0.0,
+                          "clearcoat":  0.34,
+                          "bump":  0.006
+                      }
+                  ],
+    "heavyDirtPercent":  25,
+    "mattressDoubleSideAdd":  900,
+    "mattressDoubleSideTime":  25,
+    "categories":  [
+                       {
+                           "id":  "sofa",
+                           "name":  "Диван",
+                           "mode":  "variants",
+                           "variants":  [
+                                            {
+                                                "id":  "sofa2",
+                                                "label":  "2 места",
+                                                "price":  2600,
+                                                "time":  45,
+                                                "shape":  "sofa2"
+                                            },
+                                            {
+                                                "id":  "sofa3",
+                                                "label":  "3 места",
+                                                "price":  3400,
+                                                "time":  60,
+                                                "shape":  "sofa3"
+                                            },
+                                            {
+                                                "id":  "corner",
+                                                "label":  "Угловой",
+                                                "price":  4600,
+                                                "time":  80,
+                                                "shape":  "corner"
+                                            },
+                                            {
+                                                "id":  "ushape",
+                                                "label":  "П-образный",
+                                                "price":  6200,
+                                                "time":  110,
+                                                "shape":  "ushape"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "armchair",
+                           "name":  "Кресло",
+                           "mode":  "variants",
+                           "variants":  [
+                                            {
+                                                "id":  "chair_std",
+                                                "label":  "Обычное",
+                                                "price":  1300,
+                                                "time":  30,
+                                                "shape":  "armchair"
+                                            },
+                                            {
+                                                "id":  "chair_bed",
+                                                "label":  "Кресло-кровать",
+                                                "price":  2100,
+                                                "time":  45,
+                                                "shape":  "armchair_wide"
+                                            },
+                                            {
+                                                "id":  "pouf",
+                                                "label":  "Пуф / Банкетка",
+                                                "price":  800,
+                                                "time":  20,
+                                                "shape":  "pouf"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "mattress",
+                           "name":  "Матрас",
+                           "mode":  "variants",
+                           "supportsDoubleSide":  true,
+                           "variants":  [
+                                            {
+                                                "id":  "m90",
+                                                "label":  "90×200",
+                                                "price":  1900,
+                                                "time":  35,
+                                                "shape":  "m1"
+                                            },
+                                            {
+                                                "id":  "m140",
+                                                "label":  "140×200",
+                                                "price":  2600,
+                                                "time":  45,
+                                                "shape":  "m2"
+                                            },
+                                            {
+                                                "id":  "m160",
+                                                "label":  "160×200",
+                                                "price":  3200,
+                                                "time":  55,
+                                                "shape":  "m3"
+                                            },
+                                            {
+                                                "id":  "m180",
+                                                "label":  "180×200",
+                                                "price":  3800,
+                                                "time":  65,
+                                                "shape":  "m4"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "chair",
+                           "name":  "Стул",
+                           "mode":  "variants",
+                           "variants":  [
+                                            {
+                                                "id":  "st_seat",
+                                                "label":  "Только сиденье",
+                                                "price":  400,
+                                                "time":  10,
+                                                "shape":  "stool"
+                                            },
+                                            {
+                                                "id":  "st_back",
+                                                "label":  "Со спинкой",
+                                                "price":  550,
+                                                "time":  15,
+                                                "shape":  "dining_chair"
+                                            },
+                                            {
+                                                "id":  "st_office",
+                                                "label":  "Офисный",
+                                                "price":  750,
+                                                "time":  20,
+                                                "shape":  "office_chair"
+                                            }
+                                        ]
+                       },
+                       {
+                           "id":  "carpet",
+                           "name":  "Ковёр",
+                           "mode":  "area",
+                           "minArea":  2,
+                           "maxArea":  20,
+                           "defaultArea":  6,
+                           "pricePerSqm":  420,
+                           "minCarpetPrice":  1500,
+                           "baseTime":  25,
+                           "timePerSqm":  4
+                       }
+                   ],
+    "addons":  [
+                   {
+                       "id":  "odor",
+                       "name":  "Удаление запахов (энзимы)",
+                       "price":  750,
+                       "time":  15,
+                       "enabled":  true
+                   },
+                   {
+                       "id":  "dry",
+                       "name":  "Принудительная сушка феном",
+                       "price":  800,
+                       "time":  20,
+                       "enabled":  true
+                   },
+                   {
+                       "id":  "sleep",
+                       "name":  "Выдвижное спальное место",
+                       "price":  700,
+                       "time":  15,
+                       "enabled":  true,
+                       "cats":  [
+                                    "sofa",
+                                    "armchair"
+                                ]
+                   },
+                   {
+                       "id":  "pillows",
+                       "name":  "Чистка декоративных подушек (до 4 шт.)",
+                       "price":  600,
+                       "time":  15,
+                       "enabled":  true,
+                       "cats":  [
+                                    "sofa",
+                                    "armchair",
+                                    "mattress"
+                                ]
+                   }
+               ],
+    "swatches":  [
+                     {
+                         "id":  "stone",
+                         "name":  "Серый камень",
+                         "hex":  "#8F99A6"
+                     },
+                     {
+                         "id":  "sand",
+                         "name":  "Тёплый песок",
+                         "hex":  "#CFC4B4"
+                     },
+                     {
+                         "id":  "charcoal",
+                         "name":  "Графит",
+                         "hex":  "#434B57"
+                     },
+                     {
+                         "id":  "sage",
+                         "name":  "Шалфей",
+                         "hex":  "#7D938B"
+                     }
+                 ],
+    "legal":  {
+                  "operator":  "",
+                  "inn":  "",
+                  "email":  ""
+              },
+    "integrations":  {
+                         "demoMode":  true,
+                         "cloudEndpoint":  "",
+                         "clientId":  "",
+                         "botUsername":  "",
+                         "telegramBotToken":  "",
+                         "telegramChatId":  ""
+                     },
+    "security":  {
+                     "pinHash":  "",
+                     "ownerDisabled":  true
+                 }
 }
 </script><!--CONFIG_END-->
   <style>
@@ -275,9 +478,9 @@
       <input type="text" id="hpWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <div class="checkout-layout">
         <div>
-          <div class="form-card"><h3>Как с вами связаться</h3><div class="f-group"><label class="f-label" for="fName">Ваше имя</label><input class="f-input" id="fName" type="text" maxlength="60" placeholder="Как к вам обращаться" autocomplete="name" /></div><div class="f-group"><label class="f-label" for="fPhone">Телефон</label><input class="f-input" id="fPhone" type="tel" maxlength="22" placeholder="+7 (___) ___-__-__" autocomplete="tel" /></div><div class="f-group"><label class="f-label">Где удобнее получить подтверждение</label><div class="seg-control" id="waySeg"><button type="button" class="seg-btn active" data-way="Telegram">Telegram</button><button type="button" class="seg-btn" data-way="WhatsApp">WhatsApp</button><button type="button" class="seg-btn" data-way="Звонок">Звонок</button></div></div></div>
+          <div class="form-card"><h3>Как с вами связаться</h3><div class="f-group"><label class="f-label" for="fName">Ваше имя</label><input class="f-input" id="fName" type="text" maxlength="60" placeholder="Как к вам обращаться" autocomplete="name" /></div><div class="f-group"><label class="f-label" for="fPhone">Телефон</label><input class="f-input" id="fPhone" type="tel" maxlength="22" placeholder="+7 (___) ___-__-__" autocomplete="tel" /></div><div class="f-group"><label class="f-label">Где удобнее получить подтверждение</label><div class="seg-control wrap-2" id="waySeg"><button type="button" class="seg-btn active" data-way="Telegram">Telegram</button><button type="button" class="seg-btn" data-way="ВКонтакте">ВКонтакте</button><button type="button" class="seg-btn" data-way="WhatsApp">WhatsApp</button><button type="button" class="seg-btn" data-way="Звонок">Звонок</button></div></div></div>
           <div class="form-card"><h3>Адрес и время выезда</h3><div class="f-group"><label class="f-label" for="fAddress">Улица, дом и квартира</label><input class="f-input" id="fAddress" type="text" maxlength="160" placeholder="Москва, улица, дом, квартира" /></div><div class="f-group"><label class="f-label" for="fDate">Желаемый день и время</label><input class="f-input" id="fDate" type="text" maxlength="80" placeholder="Например: завтра с 14:00 до 18:00" /><div class="quick-pills" id="timeChips"><button type="button" class="q-pill" data-v="Сегодня вечером">Сегодня вечером</button><button type="button" class="q-pill" data-v="Завтра 10:00–14:00">Завтра 10:00–14:00</button><button type="button" class="q-pill" data-v="Завтра 14:00–18:00">Завтра 14:00–18:00</button><button type="button" class="q-pill" data-v="В выходные">В выходные</button></div></div></div>
-          <div class="form-card"><h3>Фотографии мебели <span style="font-size:12.5px; font-weight:500; color:var(--ink-muted);">(до 3 фото)</span></h3><label class="photo-drop" for="fPhoto"><div style="font-size:14px; font-weight:600;">Прикрепить фото общего вида или пятен</div><div style="font-size:12.5px; color:var(--ink-secondary); margin-top:3px;">Поможет мастеру заранее подтвердить итоговую цену</div><input type="file" id="fPhoto" accept="image/jpeg,image/png,image/webp" multiple hidden /></label><div class="photo-grid" id="photoGrid" style="display:none;"></div></div>
+          <div class="form-card"><h3>Фотографии мебели <span style="font-size:12.5px; font-weight:500; color:var(--ink-muted);">(до 3 фото)</span></h3><label class="photo-drop" for="fPhoto"><div style="font-size:14px; font-weight:600;">Прикрепить фото общего вида или пятен</div><div style="font-size:12.5px; color:var(--ink-secondary); margin-top:3px;">Поможет мастеру заранее подтвердить итоговую цену</div><input type="file" id="fPhoto" accept="image/*" multiple hidden /></label><div class="photo-grid" id="photoGrid" style="display:none;"></div></div>
         </div>
         <div class="checkout-side"><div class="form-card"><h3>Ваш заказ</h3><div id="checkoutItems"></div><div class="sum-line" id="chkDiscRow" style="display:none;"><span>Скидка за комплекс</span><strong style="color:var(--success);" id="chkDiscVal"></strong></div><div class="sum-line"><span>Время работы</span><strong id="chkTimeVal"></strong></div><div class="sum-line total"><span>Итого</span><strong id="chkTotalVal">0 ₽</strong></div><p style="font-size:12px; color:var(--ink-muted); margin:12px 0 0;">Оплата на месте после приёмки. Итоговую цену мастер подтвердит по фото до выезда.</p><label class="consent-row" id="consentRow"><input type="checkbox" id="fConsent" /><span>Даю <button type="button" class="link-btn" data-open-policy="consent">согласие на обработку персональных данных</button> и ознакомлен(а) с <button type="button" class="link-btn" data-open-policy="policy">политикой</button></span></label><button type="button" class="btn btn-dark btn-full" id="submitOrderBtn">Отправить заявку</button></div></div>
       </div>
@@ -325,7 +528,7 @@
   }
 
   const BASE_CONFIG = JSON.parse(document.getElementById("app-config-data").textContent);
-  const STORAGE_CFG_KEY = "vors_owner_draft_cfg_v5", STORAGE_ORD_KEY = "vors_owner_orders_v5";
+  const STORAGE_CFG_KEY = "vors_owner_draft_cfg_v7", STORAGE_ORD_KEY = "vors_owner_orders_v7";
   const STORAGE_LAST_ORDER_KEY = "vors_last_order_ts", STORAGE_PIN_LOCK_KEY = "vors_pin_lock_state";
 
   function loadConfig() {
@@ -953,6 +1156,9 @@
     } catch (e) { console.error("3D init fallback:", e); threeFailed = true; renderFallbackSvg(); }
   }
 
+  const cleanVk = (v) => String(v || "").trim().replace(/^https?:\/\/(m\.|www\.)?(vk\.com|vk\.ru)\//i, "").replace(/^@/, "").replace(/[?#].*$/, "").replace(/\/+$/, "").replace(/[^a-zA-Z0-9._-]/g, "");
+  const getRelevantAddons = (catId) => appConfig.addons.filter(a => a.enabled && (!Array.isArray(a.cats) || !a.cats.length || a.cats.includes(catId)));
+
   function calcCurrent() {
     const cat = getCat(); let basePrice = 0, baseTime = 0, specLabel = "";
     if (cat.mode === "variants") {
@@ -962,9 +1168,10 @@
       basePrice = Math.max(Number(cat.minCarpetPrice) || 0, state.area * (Number(cat.pricePerSqm) || 0));
       baseTime = (Number(cat.baseTime) || 20) + state.area * (Number(cat.timePerSqm) || 4); specLabel = `${state.area} м²`;
     }
-    const mat = getActiveMaterialSpec(), matMult = appConfig.features.showMaterials ? (Number(mat.mult) || 1) : 1, dirtMult = state.heavyDirt ? (1 + (Number(appConfig.heavyDirtPercent) || 0) / 100) : 1;
+    const useMat = appConfig.features.showMaterials && cat.id !== "carpet";
+    const mat = getActiveMaterialSpec(), matMult = useMat ? (Number(mat.mult) || 1) : 1, dirtMult = state.heavyDirt ? (1 + (Number(appConfig.heavyDirtPercent) || 0) / 100) : 1;
     let unitPrice = Math.round((basePrice * matMult * dirtMult) / 50) * 50, unitTime = baseTime + (state.heavyDirt ? 15 : 0);
-    appConfig.addons.forEach(a => { if (a.enabled && state.addons.has(a.id)) { unitPrice += Number(a.price) || 0; unitTime += Number(a.time) || 0; } });
+    getRelevantAddons(cat.id).forEach(a => { if (state.addons.has(a.id)) { unitPrice += Number(a.price) || 0; unitTime += Number(a.time) || 0; } });
     return { unitPrice, totalPrice: unitPrice * state.qty, unitTime, totalTime: unitTime * state.qty, specLabel };
   }
 
@@ -995,9 +1202,11 @@
     $("beforeAfterSec").style.display = appConfig.features.showBeforeAfter ? "block" : "none"; $("navLinkBA").style.display = appConfig.features.showBeforeAfter ? "inline" : "none";
     $("howSec").style.display = appConfig.features.showHowItWorks ? "block" : "none"; $("navLinkHow").style.display = appConfig.features.showHowItWorks ? "inline" : "none";
     $("howStepsGrid").innerHTML = appConfig.howSteps.map(s => `<div class="step-card"><span class="step-idx">${esc(s.num)}</span><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p></div>`).join("");
-    const links = [], tgClean = String(appConfig.brand.telegram || "").replace(/[^a-zA-Z0-9_]/g, "");
+    const links = [], tgClean = String(appConfig.brand.telegram || "").replace(/[^a-zA-Z0-9_]/g, ""), vkSlug = cleanVk(appConfig.brand.vk), isDemo = appConfig.integrations?.demoMode === true;
+    if (isDemo) links.push(`<div style="font-size:12.5px; color:var(--ink-secondary); background:var(--accent-soft); padding:10px 12px; border-radius:12px; margin-bottom:12px;"><strong>Демо-режим:</strong> контакты ниже показаны для примера. На вашем сайте будут ваши реальные телефон, Telegram, ВК и WhatsApp.</div>`);
     if (appConfig.brand.phone) links.push(`<a class="contact-item" href="tel:${esc(appConfig.brand.phone.replace(/[^+\d]/g,""))}"><span>Позвонить</span><span style="color:var(--ink-secondary);">${esc(appConfig.brand.phone)}</span></a>`);
     if (tgClean) links.push(`<a class="contact-item" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tgClean)}"><span>Написать в Telegram</span><span style="color:var(--accent);">@${esc(tgClean)}</span></a>`);
+    if (vkSlug) links.push(`<a class="contact-item" target="_blank" rel="noopener noreferrer" href="https://vk.com/${esc(vkSlug)}"><span>Написать во ВКонтакте</span><span style="color:var(--accent);">vk.com/${esc(vkSlug)}</span></a>`);
     if (appConfig.brand.whatsapp) links.push(`<a class="contact-item" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(appConfig.brand.whatsapp.replace(/\D/g,""))}"><span>Написать в WhatsApp</span><span style="color:var(--success);">Открыть чат</span></a>`);
     $("cmTitle").textContent = `Связаться — ${appConfig.brand.name}`; $("cmLinks").innerHTML = links.join("") || `<p style="font-size:13px; color:var(--ink-muted);">Контакты не указаны.</p>`;
     $("footerCopy").textContent = `© ${new Date().getFullYear()} ${appConfig.brand.name}${appConfig.brand.city ? " • " + appConfig.brand.city : ""}${appConfig.legal && appConfig.legal.operator ? " • " + appConfig.legal.operator : ""}`;
@@ -1041,7 +1250,7 @@
     $("doubleSideSwitch").classList.toggle("on", state.doubleSide);
     $("heavyDirtHint").textContent = `Сложные пятна, следы животных (+${appConfig.heavyDirtPercent}%)`; $("heavyDirtSwitch").classList.toggle("on", state.heavyDirt);
 
-    const activeAddons = appConfig.addons.filter(a => a.enabled); $("addonsSection").style.display = activeAddons.length ? "block" : "none";
+    const activeAddons = getRelevantAddons(cat.id); $("addonsSection").style.display = activeAddons.length ? "block" : "none";
     const chosenCount = activeAddons.filter(a => state.addons.has(a.id)).length; $("addonsCountTag").textContent = chosenCount ? `(${chosenCount})` : "";
     $("addonsDrawer").classList.toggle("open", state.addonsOpen); $("addonsChevron").style.transform = state.addonsOpen ? "rotate(180deg)" : "rotate(0deg)";
     $("addonsDrawer").innerHTML = activeAddons.map(a => `<div class="addon-chip ${state.addons.has(a.id) ? "active" : ""}" data-ad="${esc(a.id)}"><span style="font-weight:500;">${esc(a.name)}</span><strong style="white-space:nowrap; color:${state.addons.has(a.id) ? "var(--accent)" : "var(--ink-secondary)"};">+${Number(a.price).toLocaleString("ru-RU")} ₽</strong></div>`).join("");
@@ -1073,7 +1282,7 @@
 
   function addCurrentToCart() {
     const cat = getCat(), res = calcCurrent(), matName = (appConfig.features.showMaterials && cat.id !== "carpet") ? getActiveMaterialSpec().name : "";
-    const addonsList = appConfig.addons.filter(a => a.enabled && state.addons.has(a.id)).map(a => a.name), metaParts = [matName, state.heavyDirt ? "Сильные загрязнения" : "", ...addonsList].filter(Boolean);
+    const addonsList = getRelevantAddons(cat.id).filter(a => state.addons.has(a.id)).map(a => a.name), metaParts = [matName, state.heavyDirt ? "Сильные загрязнения" : "", ...addonsList].filter(Boolean);
     const key = [cat.id, res.specLabel, matName, state.heavyDirt, addonsList.join(",")].join("|"), found = state.cart.find(c => c.key === key);
     if (found) found.qty = Math.min(30, found.qty + state.qty);
     else state.cart.push({ key, title: `${cat.name} • ${res.specLabel}`, meta: metaParts.join(" • ") || "Стандартная чистка", unitPrice: res.unitPrice, unitTime: res.unitTime, qty: state.qty });
@@ -1158,11 +1367,20 @@
   }
 
   $("fPhoto").addEventListener("change", async (e) => {
-    for (const f of Array.from(e.target.files || [])) {
-      if (state.photos.length >= 3) break; if (!f.type.startsWith("image/") || f.size > 15 * 1024 * 1024) continue;
-      const { blob, dataUrl } = await compressPhoto(f); state.photos.push({ blob, dataUrl, url: URL.createObjectURL(blob) });
+    const files = Array.from(e.target.files || []);
+    let skippedLimit = 0, skippedSize = 0, skippedFmt = 0;
+    for (const f of files) {
+      if (state.photos.length >= 3) { skippedLimit++; continue; }
+      if (f.size > 15 * 1024 * 1024) { skippedSize++; continue; }
+      if (!(f.type.startsWith("image/") || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name))) { skippedFmt++; continue; }
+      const { blob, dataUrl } = await compressPhoto(f);
+      if (!dataUrl) { skippedFmt++; continue; }
+      state.photos.push({ blob, dataUrl, url: URL.createObjectURL(blob) });
     }
     e.target.value = ""; renderPhotos();
+    if (skippedLimit) showToast("Можно прикрепить не более 3 фото");
+    else if (skippedSize) showToast("Фото больше 15 МБ пропущено");
+    else if (skippedFmt) showToast("Часть файлов не распознана — выберите JPG или PNG");
   });
 
   // === ОТПРАВКА ЗАЯВКИ ===
@@ -1214,15 +1432,16 @@
 
   function openFailModal(o) {
     const plain = buildOrderMsg(o, false), b = appConfig.brand, acts = [];
-    const wa = String(b.whatsapp || "").replace(/\D/g, ""), tg = String(b.telegram || "").replace(/[^a-zA-Z0-9_]/g, ""), ph = String(b.phone || "").replace(/[^+\d]/g, "");
-    if (wa) acts.push(`<a class="btn btn-dark btn-full" data-fail="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(plain)}">Отправить в WhatsApp</a>`);
+    const wa = String(b.whatsapp || "").replace(/\D/g, ""), tg = String(b.telegram || "").replace(/[^a-zA-Z0-9_]/g, ""), vk = cleanVk(b.vk), ph = String(b.phone || "").replace(/[^+\d]/g, "");
     if (tg) acts.push(`<a class="btn btn-dark btn-full" data-fail="tg" target="_blank" rel="noopener noreferrer" href="https://t.me/${esc(tg)}?text=${encodeURIComponent(plain)}">Отправить в Telegram</a>`);
+    if (vk) acts.push(`<a class="btn btn-dark btn-full" data-fail="vk" target="_blank" rel="noopener noreferrer" href="https://vk.com/${esc(vk)}">Отправить во ВКонтакте</a>`);
+    if (wa) acts.push(`<a class="btn btn-dark btn-full" data-fail="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(plain)}">Отправить в WhatsApp</a>`);
     if (ph) acts.push(`<a class="btn btn-outline btn-full" data-fail="call" href="tel:${esc(ph)}">Позвонить ${esc(b.phone)}</a>`);
     acts.push(`<button type="button" class="btn btn-outline btn-full" data-fail="copy">Скопировать текст заявки</button>`);
     $("failActions").innerHTML = acts.join("");
     $("failActions").querySelectorAll("[data-fail]").forEach(el => el.addEventListener("click", async () => {
       const kind = el.dataset.fail;
-      if (kind === "tg" || kind === "copy") { try { await navigator.clipboard.writeText(plain); showToast("Текст заявки скопирован — вставьте его в чат"); } catch (e) { showToast("Не удалось скопировать автоматически"); } }
+      if (kind === "tg" || kind === "vk" || kind === "copy") { try { await navigator.clipboard.writeText(plain); showToast("Текст заявки скопирован — вставьте его в чат"); } catch (e) { showToast("Не удалось скопировать автоматически"); } }
       if (kind !== "copy") setTimeout(() => finishOrder(o, "manual"), 400);
     }));
     $("failModal").classList.add("open");
@@ -1253,9 +1472,10 @@
 
   $("submitOrderBtn").addEventListener("click", async () => {
     if ($("hpWebsite").value.trim() !== "") return;
+    const isDemo = appConfig.integrations?.demoMode === true;
     let lastTs = 0; try { lastTs = Number(localStorage.getItem(STORAGE_LAST_ORDER_KEY) || "0"); } catch (e) {}
     const elapsed = Math.floor((Date.now() - lastTs) / 1000);
-    if (elapsed < 60 && lastTs > 0) { showToast(`Подождите ${60 - elapsed} сек. перед повторной отправкой`); return; }
+    if (!isDemo && elapsed < 60 && lastTs > 0) { showToast(`Подождите ${60 - elapsed} сек. перед повторной отправкой`); return; }
     const phone = $("fPhone").value.trim();
     if (phone.replace(/\D/g, "").length < 11) { $("fPhone").classList.add("error"); $("fPhone").focus(); showToast("Введите номер телефона полностью"); return; }
     if (!$("fConsent").checked) { $("consentRow").classList.add("error"); showToast("Отметьте согласие на обработку данных"); return; }
@@ -1276,10 +1496,11 @@
   $("backHomeAfterOrder").addEventListener("click", () => navigateTo("catalog"));
 
   function policyHtml(kind) {
-    const b = appConfig.brand, lg = appConfig.legal || {}, op = esc(lg.operator || b.name), inn = lg.inn ? `, ИНН ${esc(lg.inn)}` : "";
-    const contacts = [lg.email ? `e-mail ${esc(lg.email)}` : "", b.phone ? `тел. ${esc(b.phone)}` : "", b.telegram ? `Telegram @${esc(String(b.telegram).replace(/[^a-zA-Z0-9_]/g, ""))}` : ""].filter(Boolean).join(", ") || "контакты на сайте";
-    if (kind === "consent") return `<p>Отправляя заявку, я свободно, своей волей и в своём интересе даю согласие ${op}${inn} (далее — Оператор) на обработку моих персональных данных: имя, номер телефона, адрес выезда, фотографии мебели.</p><h4>Цель</h4><p>Расчёт стоимости, связь со мной для согласования и выполнения заказа на химчистку.</p><h4>Действия с данными</h4><p>Сбор, запись, хранение, использование и удаление с использованием средств автоматизации. Данные не передаются третьим лицам для рекламы.</p><h4>Срок и отзыв</h4><p>Согласие действует 1 год или до отзыва. Отозвать его можно, написав Оператору: ${contacts}.</p>`;
-    return `<p>Настоящая политика описывает, как ${op}${inn} (далее — Оператор) обрабатывает персональные данные посетителей этого сайта в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p><h4>Какие данные собираются</h4><p>Имя, номер телефона, адрес выезда, желаемое время, фотографии мебели — только то, что вы сами указали в заявке. Сайт не использует рекламные счётчики.</p><h4>Зачем</h4><p>Чтобы рассчитать стоимость, связаться с вами и выполнить заказ. Основание — ваше согласие, которое вы даёте при отправке заявки.</p><h4>Хранение и защита</h4><p>Заявка передаётся по защищённому соединению (HTTPS) и доступна только Оператору. Данные хранятся не дольше, чем нужно для выполнения заказа, и не более 1 года.</p><h4>Ваши права</h4><p>Вы можете запросить сведения о своих данных, их исправление или удаление и отозвать согласие: ${contacts}.</p>`;
+    const b = appConfig.brand, lg = appConfig.legal || {}, op = esc(lg.operator || b.name), inn = lg.inn ? `, ИНН ${esc(lg.inn)}` : "", isDemo = appConfig.integrations?.demoMode === true, vkSlug = cleanVk(b.vk);
+    const demoNote = isDemo ? `<p style="padding:10px 12px; background:var(--accent-soft); border-radius:10px; color:var(--ink);"><strong>Демо-версия:</strong> контакты ниже указаны для примера. При запуске сайта сюда автоматически подставляются название, ИНН и контакты вашей компании.</p>` : "";
+    const contacts = [lg.email ? `e-mail ${esc(lg.email)}` : "", b.phone ? `тел. ${esc(b.phone)}` : "", b.telegram ? `Telegram @${esc(String(b.telegram).replace(/[^a-zA-Z0-9_]/g, ""))}` : "", vkSlug ? `ВКонтакте vk.com/${esc(vkSlug)}` : ""].filter(Boolean).join(", ") || "контакты на сайте";
+    if (kind === "consent") return `${demoNote}<p>Отправляя заявку, я свободно, своей волей и в своём интересе даю согласие ${op}${inn} (далее — Оператор) на обработку моих персональных данных: имя, номер телефона, адрес выезда, фотографии мебели.</p><h4>Цель</h4><p>Расчёт стоимости, связь со мной для согласования и выполнения заказа на химчистку.</p><h4>Действия с данными</h4><p>Сбор, запись, хранение, использование и удаление с использованием средств автоматизации. Данные не передаются третьим лицам для рекламы.</p><h4>Срок и отзыв</h4><p>Согласие действует 1 год или до отзыва. Отозвать его можно, написав Оператору: ${contacts}.</p>`;
+    return `${demoNote}<p>Настоящая политика описывает, как ${op}${inn} (далее — Оператор) обрабатывает персональные данные посетителей этого сайта в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p><h4>Какие данные собираются</h4><p>Имя, номер телефона, адрес выезда, желаемое время, фотографии мебели — только то, что вы сами указали в заявке. Сайт не использует рекламные счётчики.</p><h4>Зачем</h4><p>Чтобы рассчитать стоимость, связаться с вами и выполнить заказ. Основание — ваше согласие, которое вы даёте при отправке заявки.</p><h4>Хранение и защита</h4><p>Заявка передаётся по защищённому соединению (HTTPS) и доступна только Оператору. Данные хранятся не дольше, чем нужно для выполнения заказа, и не более 1 года.</p><h4>Ваши права</h4><p>Вы можете запросить сведения о своих данных, их исправление или удаление и отозвать согласие: ${contacts}.</p>`;
   }
   document.querySelectorAll("[data-open-policy]").forEach(b => b.addEventListener("click", (e) => {
     e.preventDefault(); e.stopPropagation(); const kind = b.dataset.openPolicy;
